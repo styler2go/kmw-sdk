@@ -5,7 +5,7 @@ Typed, zero-dependency TypeScript client for the
 
 - Covers every documented endpoint: current weather, forecasts, station observations, astronomy and weather symbols.
 - The JSDoc of every value names its unit.
-- Normalized responses: collections are always arrays or records (the API mixes the two), and numeric strings become numbers.
+- Normalized responses: collections are always arrays or records (the API mixes the two), and numeric strings become numbers. Pass `{ raw: true }` to get the unmodified response instead.
 - Errors are typed and thrown. Optional retries, timeouts, `AbortSignal` and rate-limit info.
 - ESM and CommonJS, Node.js 20+, Deno, Bun and browsers. Uses the native `fetch`.
 
@@ -58,6 +58,36 @@ under "Manage API Keys". The Hobby plan allows two locations, 120 requests per m
 | `client.tools.weatherSymbolUrl(symbol)` | – | Symbol URL for `<img src>` (no request) |
 
 Every method accepts `{ signal, timeout }` as its last options argument.
+
+## Locations
+
+A location is an object with `lat` and either `lon` or `lng`, in decimal degrees (WGS 84).
+Objects from Leaflet, Google Maps or Mapbox (`{ lat, lng }`) and from API responses (`{ lat, lon }`) can be passed directly:
+
+```ts
+import type { Coordinates } from "@kmw/sdk";
+
+const berlin: Coordinates = { lat: 52.52, lon: 13.41 };
+await client.current({ lat: 52.52, lng: 13.41 }); // same request
+
+const [station] = await client.stations.search(berlin);
+if (station) await client.forecast.threeDay(station); // station has lat/lon
+```
+
+Coordinates outside −90…90 / −180…180 throw a `RangeError` before any request.
+The types `LatLon`, `LatLng` and `Coordinates` (either of the two) are exported.
+
+## Raw responses
+
+By default, responses are normalized. Pass `raw: true` to get the body exactly as the API sent it, typed after the OpenAPI spec:
+
+```ts
+const forecast = await client.forecast.standard(location, "1h", { raw: true });
+// forecast: RawStandardForecast. `data` may be an array or an object map, as documented in the spec.
+```
+
+`raw` is available on every documented endpoint: `current`, `forecast.*`, `stations.*` and `tools.astronomy`.
+Arguments are still validated, and units are still sent.
 
 ## Units
 
