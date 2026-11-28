@@ -43,8 +43,7 @@ final class HttpClient
         private readonly float $timeout,
         private readonly RetryOptions $retry,
         private readonly array $headers,
-    ) {
-    }
+    ) {}
 
     /** Rate-limit headers of the most recent response, if the API sent any. */
     public function rateLimit(): ?RateLimit

@@ -24,8 +24,7 @@ final readonly class Credentials
         public string $header,
         #[\SensitiveParameter]
         public string $value,
-    ) {
-    }
+    ) {}
 
     /**
      * Turns the client options into the header to send, or null if there are

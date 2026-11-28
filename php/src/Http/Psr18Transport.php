@@ -32,8 +32,7 @@ final class Psr18Transport implements Transport
     public function __construct(
         private readonly ClientInterface $client,
         private readonly RequestFactoryInterface $requestFactory,
-    ) {
-    }
+    ) {}
 
     public function send(HttpRequest $request): HttpResponse
     {

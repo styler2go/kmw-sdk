@@ -33,9 +33,7 @@ final class PhotosResource
     /**
      * @internal Use `$client->photos`.
      */
-    public function __construct(private readonly HttpClient $http)
-    {
-    }
+    public function __construct(private readonly HttpClient $http) {}
 
     /**
      * Number of photos per day.

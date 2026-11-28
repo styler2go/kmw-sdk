@@ -41,9 +41,7 @@ final class ClimateResource
     /**
      * @internal Use `$client->experimental->climate`.
      */
-    public function __construct(private readonly HttpClient $http)
-    {
-    }
+    public function __construct(private readonly HttpClient $http) {}
 
     /**
      * Climate stations of a country, plus large cities for orientation.

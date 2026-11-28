@@ -21,8 +21,7 @@ final readonly class HttpRequest
         public string $url,
         public array $headers,
         public float $timeout,
-    ) {
-    }
+    ) {}
 
     /** @return array{method: string, url: string, headers: array<string, string>, timeout: float} */
     public function __debugInfo(): array

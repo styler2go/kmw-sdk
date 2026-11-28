@@ -37,8 +37,7 @@ final class ForecastResource
     public function __construct(
         private readonly HttpClient $http,
         private readonly string $units,
-    ) {
-    }
+    ) {}
 
     /**
      * Standard parameter package: temperature, wind, clouds, sunshine,

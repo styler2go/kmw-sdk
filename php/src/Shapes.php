@@ -475,7 +475,5 @@ namespace Kmw\Sdk;
  */
 final class Shapes
 {
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 }

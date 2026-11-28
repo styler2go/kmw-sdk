@@ -16,9 +16,7 @@ use Kmw\Sdk\Exception\InvalidArgumentException;
  */
 final class Query
 {
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * @param array<string, mixed> $query

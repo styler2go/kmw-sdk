@@ -9,6 +9,4 @@ namespace Kmw\Sdk\Exception;
  * time steps, malformed credentials, ...). Always thrown before any request
  * is sent. Messages never contain credentials.
  */
-final class InvalidArgumentException extends \InvalidArgumentException implements KachelmannException
-{
-}
+final class InvalidArgumentException extends \InvalidArgumentException implements KachelmannException {}

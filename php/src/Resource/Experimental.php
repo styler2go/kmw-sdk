@@ -18,6 +18,5 @@ final readonly class Experimental
     public function __construct(
         /** Climate time series, see ClimateResource. */
         public ClimateResource $climate,
-    ) {
-    }
+    ) {}
 }

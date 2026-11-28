@@ -20,8 +20,7 @@ final readonly class RateLimit
         public ?int $limit = null,
         public ?int $remaining = null,
         public ?\DateTimeImmutable $retryAfter = null,
-    ) {
-    }
+    ) {}
 
     /**
      * Reads the `x-ratelimit-*` headers. Returns null if none of them is

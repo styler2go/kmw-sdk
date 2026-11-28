@@ -28,9 +28,7 @@ final class CurlTransport implements Transport
     /**
      * @param array<int, mixed> $curlOptions Extra `CURLOPT_*` options
      */
-    public function __construct(private readonly array $curlOptions = [])
-    {
-    }
+    public function __construct(private readonly array $curlOptions = []) {}
 
     public function send(HttpRequest $request): HttpResponse
     {

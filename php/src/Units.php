@@ -18,9 +18,7 @@ namespace Kmw\Sdk;
  */
 final class Units
 {
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /** Knots → km/h. */
     public static function knotsToKmh(int|float $kn, ?int $digits = null): float

@@ -22,9 +22,7 @@ final class ToolsResource
     /**
      * @internal Use `$client->tools`.
      */
-    public function __construct(private readonly HttpClient $http)
-    {
-    }
+    public function __construct(private readonly HttpClient $http) {}
 
     /**
      * Sun and moon times for 14 days, starting today.

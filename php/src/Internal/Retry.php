@@ -18,9 +18,7 @@ final class Retry
 {
     private const RETRYABLE_STATUS = [500, 502, 503, 504];
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Delay in seconds before the next attempt, or null if the error must not

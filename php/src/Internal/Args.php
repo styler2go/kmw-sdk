@@ -15,9 +15,7 @@ use Kmw\Sdk\Location;
  */
 final class Args
 {
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * `/<lat>/<lon>` for a location.
