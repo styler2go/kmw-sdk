@@ -41,6 +41,27 @@ for (const day of forecast.data) {
 Get an API key in the [Meteologix account portal](https://accounts.meteologix.com/subscriptions)
 under "Manage API Keys". The Hobby plan allows two locations, 120 requests per minute and 700 per day.
 
+### Plans and API locations
+
+Depending on the subscription, a key works worldwide or only for the **API locations** set in the account portal
+(Hobby / Smart-Home plans: at most two). Set them under "Manage API locations" in the
+[subscription list](https://accounts.meteologix.com/subscriptions) before the first request.
+The API has no endpoint to read these locations, so the client cannot check a location before sending a request.
+A request outside your locations, or for a station your plan does not cover, fails with a `PermissionDeniedError` (HTTP 403).
+Its `message` and `problem` contain the API's explanation:
+
+```ts
+import { PermissionDeniedError } from "@kmw/sdk";
+
+try {
+  await client.forecast.threeDay({ lat: 48.14, lon: 11.58 });
+} catch (error) {
+  if (error instanceof PermissionDeniedError) {
+    console.log("Not covered by this key:", error.problem?.detail ?? error.message);
+  } else throw error;
+}
+```
+
 ## Endpoints
 
 | Method | Endpoint | Returns |

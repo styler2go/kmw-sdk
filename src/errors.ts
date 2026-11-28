@@ -71,8 +71,10 @@ export class AuthenticationError extends ApiError {
 }
 
 /**
- * HTTP 403: your subscription does not cover this resource, e.g. a station
- * outside of your configured API locations.
+ * HTTP 403: your subscription does not cover this resource. Typical causes:
+ * a location or station outside the API locations set in the account portal
+ * (Hobby plans allow two), an endpoint your plan lacks, or a station search
+ * radius above 25 km. `message` and `problem` contain the API's explanation.
  */
 export class PermissionDeniedError extends ApiError {
   override name = "PermissionDeniedError";
