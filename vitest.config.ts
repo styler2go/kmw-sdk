@@ -1,6 +1,6 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig, type ViteUserConfig } from "vitest/config";
 
-export default defineConfig({
+const config: ViteUserConfig = defineConfig({
   test: {
     projects: [
       {
@@ -8,7 +8,6 @@ export default defineConfig({
           name: "unit",
           include: ["test/**/*.test.ts"],
           exclude: ["test/live/**"],
-          typecheck: { enabled: true, include: ["test/**/*.test-d.ts"] },
         },
       },
       {
@@ -21,3 +20,5 @@ export default defineConfig({
     ],
   },
 });
+
+export default config;

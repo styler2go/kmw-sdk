@@ -1,0 +1,150 @@
+import type { RateLimitInfo } from "./rate-limit.js";
+
+/**
+ * Base class of every error thrown by this SDK.
+ *
+ * Aborts triggered by your own `AbortSignal` are not wrapped: the signal's
+ * reason is re-thrown unchanged, exactly like `fetch` does.
+ */
+export class KachelmannError extends Error {
+  override name = "KachelmannError";
+}
+
+/** Problem details as returned by the API in error responses. */
+export interface ApiProblem {
+  readonly type?: string;
+  readonly title?: string;
+  readonly status?: number;
+  readonly detail?: string;
+}
+
+export interface ApiErrorInit {
+  readonly status: number;
+  readonly method: string;
+  /** Request URL. The API key is sent as a header and never appears here. */
+  readonly url: string;
+  readonly body: unknown;
+  readonly rateLimit?: RateLimitInfo | undefined;
+}
+
+const isProblem = (body: unknown): body is ApiProblem =>
+  typeof body === "object" && body !== null && ("title" in body || "detail" in body);
+
+/** The API answered with a non-2xx status code. */
+export class ApiError extends KachelmannError {
+  override name = "ApiError";
+  /** HTTP status code. */
+  readonly status: number;
+  readonly method: string;
+  /** Request URL (without credentials). */
+  readonly url: string;
+  /** Parsed problem details, if the response body contained any. */
+  readonly problem: ApiProblem | undefined;
+  /** Raw response body (parsed JSON, or text). */
+  readonly body: unknown;
+  /** Rate-limit headers of the failed response, if present. */
+  readonly rateLimit: RateLimitInfo | undefined;
+
+  constructor(init: ApiErrorInit) {
+    const problem = isProblem(init.body) ? init.body : undefined;
+    const reason = [problem?.title, problem?.detail].filter(Boolean).join(": ");
+    super(
+      `${init.method} ${init.url} failed with HTTP ${init.status}${reason ? ` (${reason})` : ""}`,
+    );
+    this.status = init.status;
+    this.method = init.method;
+    this.url = init.url;
+    this.problem = problem;
+    this.body = init.body;
+    this.rateLimit = init.rateLimit;
+  }
+}
+
+/** HTTP 400: a parameter is invalid or out of bounds. */
+export class BadRequestError extends ApiError {
+  override name = "BadRequestError";
+}
+
+/** HTTP 401: the API key is missing or wrong. */
+export class AuthenticationError extends ApiError {
+  override name = "AuthenticationError";
+}
+
+/**
+ * HTTP 403: your subscription does not cover this resource, e.g. a station
+ * outside of your configured API locations.
+ */
+export class PermissionDeniedError extends ApiError {
+  override name = "PermissionDeniedError";
+}
+
+/** HTTP 404: the resource does not exist (e.g. an unknown weather symbol). */
+export class NotFoundError extends ApiError {
+  override name = "NotFoundError";
+}
+
+/** HTTP 429: the per-minute or per-day request limit was exceeded. */
+export class RateLimitError extends ApiError {
+  override name = "RateLimitError";
+  /** When requests are allowed again (from `x-ratelimit-retry-after`), if known. */
+  get retryAfter(): Date | undefined {
+    return this.rateLimit?.retryAfter;
+  }
+}
+
+/** HTTP 5xx: the API had an internal problem. */
+export class ServerError extends ApiError {
+  override name = "ServerError";
+}
+
+/** The request did not complete within the configured timeout. */
+export class RequestTimeoutError extends KachelmannError {
+  override name = "RequestTimeoutError";
+  readonly timeout: number;
+  constructor(timeout: number, options?: ErrorOptions) {
+    super(`Request timed out after ${timeout} ms`, options);
+    this.timeout = timeout;
+  }
+}
+
+/** The request failed before a response arrived (DNS, TCP, TLS, ...). See `cause`. */
+export class ConnectionError extends KachelmannError {
+  override name = "ConnectionError";
+}
+
+/**
+ * A request needs an API key, but none was configured. Thrown before any
+ * network traffic. Pass `apiKey` to the client or set `KACHELMANN_API_KEY`.
+ */
+export class MissingApiKeyError extends KachelmannError {
+  override name = "MissingApiKeyError";
+  constructor(options?: ErrorOptions) {
+    super(
+      "No API key configured. Pass `apiKey` to `new Kachelmann()` or set the KACHELMANN_API_KEY environment variable.",
+      options,
+    );
+  }
+}
+
+/** The API answered with 2xx, but the body could not be parsed or has an unexpected shape. */
+export class InvalidResponseError extends KachelmannError {
+  override name = "InvalidResponseError";
+}
+
+/** Maps an HTTP status code to the most specific error class. */
+export function createApiError(init: ApiErrorInit): ApiError {
+  switch (init.status) {
+    case 400:
+      return new BadRequestError(init);
+    case 401:
+      return new AuthenticationError(init);
+    case 403:
+      return new PermissionDeniedError(init);
+    case 404:
+      return new NotFoundError(init);
+    case 429:
+      return new RateLimitError(init);
+    default:
+      return init.status >= 500 ? new ServerError(init) : new ApiError(init);
+  }
+}
