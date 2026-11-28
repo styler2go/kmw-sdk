@@ -17,7 +17,6 @@ import (
 	"path/filepath"
 	"reflect"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -688,9 +687,7 @@ func isSpecificAPIError(err error) bool {
 
 // looseDiff compares an expected and an actual JSON value as described in
 // conformance/README.md: an expected null also matches a missing key,
-// extra keys are allowed and numbers are compared by value. In addition, an
-// expected numeric string matches the same number, since the Go SDK
-// converts numeric strings that the TypeScript SDK passes through.
+// extra keys are allowed and numbers are compared by value.
 func looseDiff(path string, want, got any) []string {
 	switch w := want.(type) {
 	case nil:
@@ -737,11 +734,6 @@ func looseDiff(path string, want, got any) []string {
 			return []string{fmt.Sprintf("%s: want %v, got %v", path, w, got)}
 		}
 	case string:
-		if g, ok := got.(float64); ok {
-			if f, err := strconv.ParseFloat(strings.TrimSpace(w), 64); err == nil && f == g {
-				return nil
-			}
-		}
 		if g, ok := got.(string); !ok || g != w {
 			return []string{fmt.Sprintf("%s: want %q, got %v", path, w, got)}
 		}
