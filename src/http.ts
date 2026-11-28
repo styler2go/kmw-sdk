@@ -57,9 +57,10 @@ export interface RequestOptions {
  * How a request authenticates:
  * - `"required"`: send the API key; fail with {@link MissingApiKeyError} before
  *   any network traffic if none is configured.
+ * - `"optional"`: send the API key if one is configured.
  * - `"none"`: never send the API key (endpoints that are public).
  */
-export type AuthMode = "required" | "none";
+export type AuthMode = "required" | "optional" | "none";
 
 export interface InternalRequest extends RequestOptions {
   readonly path: string;
@@ -163,10 +164,9 @@ export class HttpClient {
       if (!/^(x-api-key|authorization)$/i.test(name)) headers[name] = value;
     }
     headers.Accept = request.accept ?? "application/json";
-    if ((request.auth ?? "required") === "required") {
-      if (!this.#config.apiKey) throw new MissingApiKeyError();
-      headers["X-API-Key"] = this.#config.apiKey;
-    }
+    const auth = request.auth ?? "required";
+    if (auth === "required" && !this.#config.apiKey) throw new MissingApiKeyError();
+    if (auth !== "none" && this.#config.apiKey) headers["X-API-Key"] = this.#config.apiKey;
 
     const controller = new AbortController();
     let timedOut = false;
