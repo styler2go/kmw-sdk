@@ -1,0 +1,36 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-30.25, 12.5] },
+      "properties": {
+        "id": "ph-0001",
+        "name": "Example Photographer",
+        "datetime": "2030-01-01 10:00:00",
+        "likeCount": 2,
+        "views": 15,
+        "locationName": "Example Place",
+        "description": "Synthetic test photo",
+        "lat": 12.5,
+        "lon": -30.25,
+        "cameraMake": null,
+        "cameraModel": null,
+        "photoOriginalTime": null,
+        "exposureTime": null,
+        "apertureValue": null,
+        "focalLength": null,
+        "focalLength35mm": null,
+        "fieldOfView": null,
+        "altitude": null,
+        "imageId": "img-0001",
+        "isoSpeed": null,
+        "url": "https://photos.example.invalid/img-0001.jpg",
+        "thumbnail": "https://photos.example.invalid/img-0001_thumb.jpg",
+        "source": "community",
+        "external": false,
+        "weatherData": null
+      }
+    }
+  ]
+}

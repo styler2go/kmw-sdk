@@ -1,0 +1,25 @@
+{
+  "stationId": "900001",
+  "name": "Example Station Alpha",
+  "lat": "12.51",
+  "lon": "-30.2",
+  "ele": 4,
+  "data": [
+    {
+      "dateTime": "2030-01-01T08:00:00+00:00",
+      "tempMean": 22.4,
+      "tempMin": 21.9,
+      "tempMax": 22.9,
+      "precSum": 0.3,
+      "precSumBest": 0.4,
+      "precSumModified": true,
+      "windSpeedMean": 9,
+      "windGustMax": 18,
+      "globalRadiationSum": 2400,
+      "thresholds": {
+        "temp": { "name": "temp", "countAbove": 6, "count": 6, "thresholdValue": 0.1 }
+      },
+      "qualityFlagsRaw": null
+    }
+  ]
+}

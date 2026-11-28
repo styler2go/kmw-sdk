@@ -1,0 +1,14 @@
+{
+  "series": [
+    { "name": 2019, "selected": false, "data": [[1, 2.5], [2, 3.1]] },
+    { "name": 2020, "selected": true, "data": [[1, 1.0], [2, null]] }
+  ],
+  "reference": { "name": "1961-1990", "data": [[1, 0.4], [2, 0.5]] },
+  "request": {
+    "start": "2019",
+    "end": "2020",
+    "comparedYear": ["2020"],
+    "param": "tlmean",
+    "type": "absolute"
+  }
+}

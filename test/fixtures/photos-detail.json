@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "photo": {
+    "id": "ph-0001",
+    "name": "Example Photographer",
+    "datetime": "2030-01-01 10:00:00",
+    "likeCount": 2,
+    "views": 16,
+    "locationName": "Example Place",
+    "description": "Synthetic test photo",
+    "lat": 12.5,
+    "lon": -30.25,
+    "imageId": "img-0001",
+    "source": "community",
+    "uploadedAt": "2030-01-01 10:05:00"
+  }
+}

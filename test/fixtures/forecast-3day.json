@@ -1,0 +1,43 @@
+{
+  "lat": 12.5,
+  "lon": -30.25,
+  "alt": 0,
+  "timeZone": "Etc/GMT+2",
+  "systemOfUnits": "metric",
+  "run": "2030-01-01T00:00:00+00:00",
+  "resolution": "HIGH",
+  "data": [
+    {
+      "dateTime": "2030-01-01",
+      "dayName": "today",
+      "tempMax": 24.1,
+      "tempMin": 19.8,
+      "precCurrent": 1.2,
+      "windGust": 12.3,
+      "windSpeed": 7.1,
+      "windDirection": 70,
+      "sunHours": 6.5,
+      "cloudCoverage": 45,
+      "weatherSymbol": "partlycloudy",
+      "risks": [],
+      "timeOfDay": {
+        "0": {
+          "timeOfDay": "night",
+          "isDay": false,
+          "tempMax": 21,
+          "tempMin": 19.8,
+          "weatherSymbol": "cloudy_night",
+          "risks": []
+        },
+        "1": {
+          "timeOfDay": "morning",
+          "isDay": true,
+          "tempMax": 23,
+          "tempMin": 20,
+          "weatherSymbol": "showers",
+          "risks": { "0": { "type": "weather", "weatherSymbol": "showersheavy" } }
+        }
+      }
+    }
+  ]
+}

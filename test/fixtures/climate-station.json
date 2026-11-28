@@ -1,0 +1,53 @@
+{
+  "station": {
+    "details": {
+      "name": "ex-00001",
+      "title": "Example Climate Station",
+      "country": "Exampleland",
+      "start": "1900-01-01T00:00:00+00:00",
+      "end": "2020-12-31T00:00:00+00:00",
+      "references": ["1961-1990", "1991-2020"],
+      "region": "Example Region",
+      "source": "example_daily",
+      "id": "900001"
+    },
+    "capabilities": [
+      {
+        "name": "Stripes",
+        "type": "stripes",
+        "parameters": [
+          {
+            "climatePeriods": ["1961-1990", "1991-2020"],
+            "type": "tlmean",
+            "name": "Temperature",
+            "aggregation": "none"
+          }
+        ],
+        "filters": [
+          {
+            "groupType": "byYear",
+            "filters": [
+              {
+                "param": ["start", "end"],
+                "type": "year-span",
+                "name": "year-span",
+                "config": { "from": 1900, "to": 2020, "default": [1900, 2020] }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "observations": { "tlmean": [{ "x": 1900, "x2": 2020 }] },
+    "stationId": "900001"
+  },
+  "records": {
+    "max_temp": { "unit": "°C", "temp": 35.5, "date": "2020-07-01T00:00:00+00:00" },
+    "rain_avg_month": {
+      "format": "LLL. yyyy",
+      "unit": "mm",
+      "temp": 210.4,
+      "date": "1950-09-01T00:00:00+00:00"
+    }
+  }
+}

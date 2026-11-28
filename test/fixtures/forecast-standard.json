@@ -1,0 +1,47 @@
+{
+  "lat": 12.5,
+  "lon": -30.25,
+  "alt": 0,
+  "timeZone": "Etc/GMT+2",
+  "systemOfUnits": "metric",
+  "run": "2030-01-01T00:00:00+00:00",
+  "resolution": "STANDARD",
+  "data": {
+    "0": {
+      "dateTime": "2030-01-01T03:00:00+00:00",
+      "isDay": false,
+      "temp": 21.4,
+      "dewpoint": 18.1,
+      "pressureMsl": 1014.2,
+      "humidityRelative": 81,
+      "windSpeed": 6.2,
+      "windDirection": 60,
+      "windGust": 9.8,
+      "windGust3h": 10.4,
+      "cloudCoverage": 40,
+      "sunHours": 0,
+      "precCurrent": 0,
+      "prec6h": 0.2,
+      "snowAmount": 0,
+      "snowHeight": 0
+    },
+    "1": {
+      "dateTime": "2030-01-01T06:00:00+00:00",
+      "isDay": true,
+      "temp": 22.0,
+      "dewpoint": null,
+      "pressureMsl": 1014.8,
+      "humidityRelative": 78,
+      "windSpeed": 6.6,
+      "windDirection": 65,
+      "windGust": 10.1,
+      "windGust3h": 10.9,
+      "cloudCoverage": 55,
+      "sunHours": 0.4,
+      "precCurrent": 0.1,
+      "prec6h": 0.1,
+      "snowAmount": null,
+      "snowHeight": null
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "lat": 12.5,
+  "lon": -30.25,
+  "alt": 0,
+  "systemOfUnits": "metric",
+  "data": {
+    "temp": {
+      "dateTime": "2030-01-01T10:00:00+00:00",
+      "name": "temp",
+      "value": 23.4,
+      "type": "float",
+      "source": "OBSERVATION",
+      "station": {
+        "id": "900001",
+        "name": "Example Station Alpha",
+        "lat": "12.51",
+        "lon": "-30.2",
+        "alt": 4,
+        "precision": "high",
+        "type": "WMO",
+        "distance": 1.2
+      }
+    },
+    "windSpeed": {
+      "dateTime": "2030-01-01T10:00:00+00:00",
+      "name": "windSpeed",
+      "value": 5.4,
+      "type": "float",
+      "source": "FORECAST"
+    },
+    "isDay": {
+      "dateTime": "2030-01-01T10:00:00+00:00",
+      "name": "isDay",
+      "value": true,
+      "type": "bool",
+      "source": "ANALYSIS"
+    },
+    "snowHeight": {
+      "dateTime": "2030-01-01T10:00:00+00:00",
+      "name": "snowHeight",
+      "type": "float",
+      "source": "FORECAST"
+    }
+  }
+}

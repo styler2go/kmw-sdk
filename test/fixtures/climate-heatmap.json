@@ -1,0 +1,10 @@
+{
+  "type": "absolute",
+  "param": "rrsum",
+  "matrix": {
+    "monthly": [[2000, 1, 40.2], [2000, 2, 31.0]],
+    "seasonal": [[2000, 0, 120.5]],
+    "yearly": [[2000, 1, 640.1]]
+  },
+  "request": { "start": "2000", "end": "2000", "type": "absolute", "param": "rrsum" }
+}

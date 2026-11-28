@@ -1,0 +1,21 @@
+[
+  {
+    "feature": "m",
+    "source_type": 0,
+    "source": "direct_match",
+    "title": "Example Climate Station",
+    "station_id": 900001,
+    "member": "example_daily",
+    "distance": 0,
+    "country": "XX",
+    "start": 1900,
+    "end": 2020,
+    "number_max": 120,
+    "name": "ex-00001",
+    "tlmean_avail": 110,
+    "rrsum_avail": 115,
+    "years": 120,
+    "actual_years": 121,
+    "match_type": 0
+  }
+]

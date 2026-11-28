@@ -1,0 +1,29 @@
+{
+  "stationId": "900001",
+  "name": "Example Station Alpha",
+  "lat": 12.51,
+  "lon": -30.2,
+  "ele": null,
+  "data": {
+    "0": {
+      "dateTime": "2030-01-01T09:40:00+00:00",
+      "temp": 23.0,
+      "windSpeed": 10,
+      "windGust": 16,
+      "prec10m": 0,
+      "snowHeight": "3",
+      "globalRadiation10m": 410,
+      "thresholds": []
+    },
+    "1": {
+      "dateTime": "2030-01-01T09:50:00+00:00",
+      "temp": 23.1,
+      "windSpeed": 11,
+      "windGust": 17,
+      "prec10m": 0.1,
+      "snowHeight": null,
+      "globalRadiation10m": 420,
+      "thresholds": [{ "name": "temp", "countAbove": 2, "count": 2, "thresholdValue": 0.1 }]
+    }
+  }
+}
