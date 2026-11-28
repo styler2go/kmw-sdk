@@ -19,9 +19,7 @@ use Kmw\Sdk\Exception\InvalidResponseException;
  */
 final class Json
 {
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * The value if it is an array (a JSON object or array), otherwise `[]`.
@@ -76,6 +74,25 @@ final class Json
         }
 
         return $record;
+    }
+
+    /**
+     * Station coordinates may arrive as strings: converts `lat` and `lon` to
+     * numbers where possible and keeps every other key.
+     *
+     * @param array<array-key, mixed> $station
+     *
+     * @return array<array-key, mixed>
+     */
+    public static function stationCoordinates(array $station): array
+    {
+        foreach (['lat', 'lon'] as $key) {
+            if (\array_key_exists($key, $station)) {
+                $station[$key] = self::toNumberOrNull($station[$key]) ?? $station[$key];
+            }
+        }
+
+        return $station;
     }
 
     /**

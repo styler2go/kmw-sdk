@@ -29,9 +29,7 @@ final class StationsResource
     /**
      * @internal Use `$client->stations`.
      */
-    public function __construct(private readonly HttpClient $http)
-    {
-    }
+    public function __construct(private readonly HttpClient $http) {}
 
     /**
      * Stations near a location, nearest first.
@@ -49,9 +47,7 @@ final class StationsResource
         $raw = Json::expectCollection($this->fetchSearch($location, $radius, $timeout), 'station search');
         $result = [];
         foreach (Json::toObjectList($raw) as $station) {
-            $station['lat'] = Json::toNumberOrNull($station['lat'] ?? null) ?? ($station['lat'] ?? null);
-            $station['lon'] = Json::toNumberOrNull($station['lon'] ?? null) ?? ($station['lon'] ?? null);
-            $result[] = $station;
+            $result[] = Json::stationCoordinates($station);
         }
 
         // Trust boundary: the API's documented shape, normalized above (mirrors the TypeScript SDK's casts).

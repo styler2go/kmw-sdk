@@ -139,6 +139,9 @@ final class Kachelmann
         foreach (Json::toRecordByName($raw['data'] ?? null) as $name => $value) {
             $value = Json::obj($value);
             $value['value'] ??= null;
+            if (\is_array($value['station'] ?? null)) {
+                $value['station'] = Json::stationCoordinates($value['station']);
+            }
             $data[$name] = $value;
         }
         $result = array_replace($raw, ['systemOfUnits' => $raw['systemOfUnits'] ?? $units, 'data' => $data]);
