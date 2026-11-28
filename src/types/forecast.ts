@@ -156,7 +156,21 @@ export type DayName =
 /** Part of a day: night (0–6), morning (6–12), afternoon (12–18), evening (18–24). */
 export type TimeOfDay = "night" | "morning" | "afternoon" | "evening" | (string & {});
 
-interface DailySummaryValues {
+/**
+ * Precipitation probabilities that the 3-day forecast returns but the spec
+ * does not document (seen in live responses, November 2026). They may be
+ * missing or change without notice.
+ */
+export interface UndocumentedPrecipitationProbabilities {
+  /** Probability of any precipitation in this period, in %. Undocumented. */
+  readonly precProb?: number | null;
+  /** Probability of at least 1 mm of precipitation in this period, in %. Undocumented. */
+  readonly precProb1mm?: number | null;
+  /** Probability of at least 10 mm of precipitation in this period, in %. Undocumented. */
+  readonly precProb10mm?: number | null;
+}
+
+interface DailySummaryValues extends UndocumentedPrecipitationProbabilities {
   /** Most probable maximum 2 m temperature. Unit: °C · °F. */
   readonly tempMax?: number | null;
   /** Most probable minimum 2 m temperature. Unit: °C · °F. */

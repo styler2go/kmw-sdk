@@ -26,7 +26,11 @@ import type {
   TimeOfDayForecast,
   Trend14Days,
   TrendDay,
+  UndocumentedPrecipitationProbabilities,
 } from "../../src/index.js";
+
+/** Fields seen in live responses but missing from the spec. */
+type Undocumented = keyof UndocumentedPrecipitationProbabilities;
 
 type Schemas = components["schemas"];
 
@@ -43,8 +47,8 @@ export type Checks = [
   Same<KeyDiff<Schemas["AdvancedResponse"], AdvancedForecast>>,
   Same<KeyDiff<Schemas["StandardResponseData"], StandardForecastEntry>>,
   Same<KeyDiff<Schemas["AdvancedResponseData"], AdvancedForecastEntry>>,
-  Same<KeyDiff<Schemas["DailyWeatherResponseData"], DailyForecast>>,
-  Same<KeyDiff<Schemas["DailyWeatherTimeOfDayData"], TimeOfDayForecast>>,
+  Same<KeyDiff<Schemas["DailyWeatherResponseData"], Omit<DailyForecast, Undocumented>>>,
+  Same<KeyDiff<Schemas["DailyWeatherTimeOfDayData"], Omit<TimeOfDayForecast, Undocumented>>>,
   Same<KeyDiff<Schemas["DailyWeatherResponse"], ThreeDayForecast>>,
   Same<KeyDiff<Schemas["Trend14DaysResponseData"], TrendDay>>,
   Same<KeyDiff<Schemas["Trend14DaysResponse"], Trend14Days>>,
