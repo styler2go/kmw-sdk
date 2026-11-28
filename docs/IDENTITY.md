@@ -22,7 +22,9 @@ replace them in every file listed under "Used in".
 - `CONTRIBUTING.md`, `SECURITY.md`: repository links
 - `.changeset/config.json`: `changelog` repo (`styler2go/kmw-sdk`)
 - `.github/workflows/release.yml`: `if: github.repository == 'styler2go/kmw-sdk'`
-- `src/client.ts`: `SDK_USER_AGENT`-free; the package name is not used at runtime
+- `CHANGELOG.md`, `.changeset/initial-release.md`: package name
+
+The package name is not used at runtime, so `src/` needs no change.
 
 Quick check for leftovers after a rename:
 
