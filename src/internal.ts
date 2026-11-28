@@ -8,22 +8,51 @@ export type Json = Record<string, unknown>;
 /** Options accepted by every method. */
 export type CallOptions = RequestOptions;
 
+/**
+ * Pass `{ raw: true }` to get the response exactly as the API sent it, typed
+ * after the OpenAPI spec, without normalization.
+ */
+export interface RawOption {
+  readonly raw: true;
+}
+
+/** The default: normalized responses. */
+export interface NormalizedOption {
+  /** `true` returns the unmodified API response. Default: `false`. */
+  readonly raw?: false | undefined;
+}
+
+/** Implementation-side view of {@link RawOption} / {@link NormalizedOption}. @internal */
+export type MaybeRaw = { readonly raw?: boolean | undefined };
+
 /** Options of methods whose response depends on the system of units. */
 export interface UnitOptions<V extends UnitSystem> extends RequestOptions {
   /** Overrides the client's `units` for this call. */
   readonly units?: V;
 }
 
-/** Throws a `RangeError` unless `location` holds valid WGS 84 coordinates. @internal */
+/**
+ * Throws a `RangeError` unless `location` holds valid WGS 84 coordinates, and a
+ * `TypeError` if it has both `lon` and `lng` with different values. @internal
+ */
 export function coordinatesPath(location: Coordinates): string {
-  const { lat, lon } = location ?? {};
+  const { lat, lon, lng } = (location ?? {}) as { lat?: unknown; lon?: unknown; lng?: unknown };
+  if (lon !== undefined && lng !== undefined && lon !== lng) {
+    throw new TypeError(`location has both lon (${String(lon)}) and lng (${String(lng)})`);
+  }
+  const longitude = lon ?? lng;
   if (typeof lat !== "number" || !Number.isFinite(lat) || lat < -90 || lat > 90) {
     throw new RangeError(`lat must be a number between -90 and 90, got ${String(lat)}`);
   }
-  if (typeof lon !== "number" || !Number.isFinite(lon) || lon < -180 || lon > 180) {
-    throw new RangeError(`lon must be a number between -180 and 180, got ${String(lon)}`);
+  if (
+    typeof longitude !== "number" ||
+    !Number.isFinite(longitude) ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    throw new RangeError(`lon must be a number between -180 and 180, got ${String(longitude)}`);
   }
-  return `/${lat}/${lon}`;
+  return `/${lat}/${longitude}`;
 }
 
 /** Encodes a path segment and rejects empty values. @internal */

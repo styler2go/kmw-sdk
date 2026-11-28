@@ -15,13 +15,28 @@
  */
 export type UnitSystem = "metric" | "imperial";
 
-/** A geographic position in decimal degrees (WGS 84). */
-export interface Coordinates {
-  /** Latitude, −90 … 90. */
+/** A position with `lat`/`lon` keys, as used by this API. */
+export interface LatLon {
+  /** Latitude in decimal degrees (WGS 84), −90 … 90. */
   readonly lat: number;
-  /** Longitude, −180 … 180. */
+  /** Longitude in decimal degrees (WGS 84), −180 … 180. */
   readonly lon: number;
 }
+
+/** A position with `lat`/`lng` keys, as used by Google Maps, Leaflet and Mapbox. */
+export interface LatLng {
+  /** Latitude in decimal degrees (WGS 84), −90 … 90. */
+  readonly lat: number;
+  /** Longitude in decimal degrees (WGS 84), −180 … 180. */
+  readonly lng: number;
+}
+
+/**
+ * A geographic position in decimal degrees (WGS 84). Both `{ lat, lon }` and
+ * `{ lat, lng }` are accepted, so map library objects and API responses can be
+ * passed directly.
+ */
+export type Coordinates = LatLon | LatLng;
 
 /** ISO 8601 date-time string, e.g. `"2022-01-01T12:00:00+00:00"`. */
 export type DateTimeString = string;
