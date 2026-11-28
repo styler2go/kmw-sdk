@@ -46,7 +46,8 @@ export interface ObservationOptions extends CallOptions {
   readonly threshold?: Readonly<Record<string, number>>;
 }
 
-const station = (raw: Json): StationInformation =>
+/** Station coordinates may arrive as strings. @internal */
+export const normalizeStation = (raw: Json): StationInformation =>
   ({
     ...raw,
     lat: toNumberOrNull(raw.lat) ?? raw.lat,
@@ -96,7 +97,7 @@ export class StationsResource {
       ...requestOptions(options),
     });
     if (options?.raw) return body;
-    return toArray<Json>(expectCollection(body, "station search")).map(station);
+    return toArray<Json>(expectCollection(body, "station search")).map(normalizeStation);
   }
 
   /**

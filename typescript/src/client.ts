@@ -15,7 +15,7 @@ import type { RateLimitInfo } from "./rate-limit.js";
 import { ClimateResource } from "./resources/climate.js";
 import { ForecastResource } from "./resources/forecast.js";
 import { PhotosResource } from "./resources/photos.js";
-import { StationsResource } from "./resources/stations.js";
+import { normalizeStation, StationsResource } from "./resources/stations.js";
 import { ToolsResource } from "./resources/tools.js";
 import type { Coordinates, UnitSystem } from "./types/common.js";
 import type { CurrentValue, CurrentWeather, CurrentWeatherData } from "./types/current.js";
@@ -191,7 +191,11 @@ export class Kachelmann<U extends UnitSystem = "metric"> {
     const raw = expectObject(body, "current weather");
     const data: Record<string, CurrentValue> = {};
     for (const [name, value] of Object.entries(toRecordByName<CurrentValue & Json>(raw.data))) {
-      data[name] = { ...value, value: value.value ?? null };
+      const normalized: CurrentValue = { ...value, value: value.value ?? null };
+      if (value.station && typeof value.station === "object") {
+        Object.assign(normalized, { station: normalizeStation(value.station as unknown as Json) });
+      }
+      data[name] = normalized;
     }
     return {
       ...raw,

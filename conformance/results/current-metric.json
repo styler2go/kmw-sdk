@@ -13,8 +13,8 @@
       "station": {
         "id": "900001",
         "name": "Example Station Alpha",
-        "lat": "12.51",
-        "lon": "-30.2",
+        "lat": 12.51,
+        "lon": -30.2,
         "alt": 4,
         "precision": "high",
         "type": "WMO",
