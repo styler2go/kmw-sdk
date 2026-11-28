@@ -1,7 +1,16 @@
 import type { HttpClient } from "../http.js";
-import { type CallOptions, coordinatesPath, expectObject, requestOptions } from "../internal.js";
+import {
+  type CallOptions,
+  coordinatesPath,
+  expectObject,
+  type MaybeRaw,
+  type NormalizedOption,
+  type RawOption,
+  requestOptions,
+} from "../internal.js";
 import { toArray } from "../normalize.js";
 import type { Coordinates, WeatherSymbol } from "../types/common.js";
+import type { RawAstronomy } from "../types/raw.js";
 import type { Astronomy, AstronomyDay } from "../types/tools.js";
 
 const SYMBOL_PATTERN = /^[A-Za-z0-9_-]+$/;
@@ -23,15 +32,17 @@ export class ToolsResource {
   }
 
   /** Sunrise, sunset, twilight and moon data for the next 14 days. */
-  async astronomy(location: Coordinates, options?: CallOptions): Promise<Astronomy> {
-    const raw = expectObject(
-      await this.#http.get({
-        path: `/tools/astronomy${coordinatesPath(location)}`,
-        ...requestOptions(options),
-      }),
-      "astronomy",
-    );
-    return { ...raw, dailyData: toArray<AstronomyDay>(raw.dailyData) } as unknown as Astronomy;
+  astronomy(location: Coordinates, options?: CallOptions & NormalizedOption): Promise<Astronomy>;
+  /** Astronomy data, exactly as the API sent it. */
+  astronomy(location: Coordinates, options: CallOptions & RawOption): Promise<RawAstronomy>;
+  async astronomy(location: Coordinates, options?: CallOptions & MaybeRaw): Promise<unknown> {
+    const body = await this.#http.get({
+      path: `/tools/astronomy${coordinatesPath(location)}`,
+      ...requestOptions(options),
+    });
+    if (options?.raw) return body;
+    const raw = expectObject(body, "astronomy");
+    return { ...raw, dailyData: toArray<AstronomyDay>(raw.dailyData) };
   }
 
   /**

@@ -3,6 +3,9 @@ import {
   coordinatesPath,
   expectObject,
   type Json,
+  type MaybeRaw,
+  type NormalizedOption,
+  type RawOption,
   requestOptions,
   type UnitOptions,
 } from "./internal.js";
@@ -15,6 +18,7 @@ import { StationsResource } from "./resources/stations.js";
 import { ToolsResource } from "./resources/tools.js";
 import type { Coordinates, UnitSystem } from "./types/common.js";
 import type { CurrentValue, CurrentWeather, CurrentWeatherData } from "./types/current.js";
+import type { RawCurrentWeather } from "./types/raw.js";
 
 /** Options of `new Kachelmann()`. */
 export interface KachelmannOptions<U extends UnitSystem = "metric"> {
@@ -137,19 +141,27 @@ export class Kachelmann<U extends UnitSystem = "metric"> {
    * const { data } = await client.current({ lat: 50.1, lon: 8.7 });
    * console.log(data.temp?.value, data.temp?.source);
    */
-  async current<V extends UnitSystem = U>(
+  current<V extends UnitSystem = U>(
     location: Coordinates,
-    options?: UnitOptions<V>,
-  ): Promise<CurrentWeather<V>> {
+    options?: UnitOptions<V> & NormalizedOption,
+  ): Promise<CurrentWeather<V>>;
+  /** Current weather, exactly as the API sent it. */
+  current<V extends UnitSystem = U>(
+    location: Coordinates,
+    options: UnitOptions<V> & RawOption,
+  ): Promise<RawCurrentWeather>;
+  async current(
+    location: Coordinates,
+    options?: UnitOptions<UnitSystem> & MaybeRaw,
+  ): Promise<unknown> {
     const units = options?.units ?? this.#units;
-    const raw = expectObject(
-      await this.#http.get({
-        path: `/current${coordinatesPath(location)}`,
-        query: { units },
-        ...requestOptions(options),
-      }),
-      "current weather",
-    );
+    const body = await this.#http.get({
+      path: `/current${coordinatesPath(location)}`,
+      query: { units },
+      ...requestOptions(options),
+    });
+    if (options?.raw) return body;
+    const raw = expectObject(body, "current weather");
     const data: Record<string, CurrentValue> = {};
     for (const [name, value] of Object.entries(toRecordByName<CurrentValue & Json>(raw.data))) {
       data[name] = { ...value, value: value.value ?? null };
@@ -158,6 +170,6 @@ export class Kachelmann<U extends UnitSystem = "metric"> {
       ...raw,
       systemOfUnits: raw.systemOfUnits ?? units,
       data: data as CurrentWeatherData,
-    } as unknown as CurrentWeather<V>;
+    };
   }
 }

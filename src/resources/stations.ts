@@ -5,12 +5,16 @@ import {
   expectCollection,
   expectObject,
   type Json,
+  type MaybeRaw,
+  type NormalizedOption,
   oneOf,
+  type RawOption,
   requestOptions,
   segment,
 } from "../internal.js";
 import { toArray, toNumberOrNull, toRecordByName } from "../normalize.js";
 import type { Coordinates } from "../types/common.js";
+import type { RawObservations, RawStationLatest, RawStationSearch } from "../types/raw.js";
 import type {
   LatestObservationValue,
   ObservationsFor,
@@ -73,33 +77,39 @@ export class StationsResource {
    * @example
    * const stations = await client.stations.search({ lat: 50.1, lon: 8.7 }, { radius: 20 });
    */
-  async search(
+  search(
     location: Coordinates,
-    options?: StationSearchOptions,
-  ): Promise<StationInformation[]> {
-    const raw = expectCollection(
-      await this.#http.get({
-        path: `/station/search${coordinatesPath(location)}`,
-        query: { radius: options?.radius },
-        ...requestOptions(options),
-      }),
-      "station search",
-    );
-    return toArray<Json>(raw).map(station);
+    options?: StationSearchOptions & NormalizedOption,
+  ): Promise<StationInformation[]>;
+  /** Nearby stations, exactly as the API sent them. */
+  search(
+    location: Coordinates,
+    options: StationSearchOptions & RawOption,
+  ): Promise<RawStationSearch>;
+  async search(location: Coordinates, options?: StationSearchOptions & MaybeRaw): Promise<unknown> {
+    const body = await this.#http.get({
+      path: `/station/search${coordinatesPath(location)}`,
+      query: { radius: options?.radius },
+      ...requestOptions(options),
+    });
+    if (options?.raw) return body;
+    return toArray<Json>(expectCollection(body, "station search")).map(station);
   }
 
   /**
    * Latest measured value of every parameter of a station. Always metric,
    * wind speeds in **knots**.
    */
-  async latest(stationId: string, options?: CallOptions): Promise<StationLatest> {
-    const raw = expectObject(
-      await this.#http.get({
-        path: `/station/${segment(stationId, "stationId")}/observations/latest`,
-        ...requestOptions(options),
-      }),
-      "latest observations",
-    );
+  latest(stationId: string, options?: CallOptions & NormalizedOption): Promise<StationLatest>;
+  /** Latest station values, exactly as the API sent them. */
+  latest(stationId: string, options: CallOptions & RawOption): Promise<RawStationLatest>;
+  async latest(stationId: string, options?: CallOptions & MaybeRaw): Promise<unknown> {
+    const body = await this.#http.get({
+      path: `/station/${segment(stationId, "stationId")}/observations/latest`,
+      ...requestOptions(options),
+    });
+    if (options?.raw) return body;
+    const raw = expectObject(body, "latest observations");
     return {
       ...header(raw),
       data: toRecordByName<LatestObservationValue>(raw.data),
@@ -117,22 +127,32 @@ export class StationsResource {
    * @example
    * const { data } = await client.stations.observations("106350", "1h", { threshold: { temp: 0 } });
    */
-  async observations<T extends ObservationTimeSteps>(
+  observations<T extends ObservationTimeSteps>(
     stationId: string,
     timeSteps: T,
-    options?: ObservationOptions,
-  ): Promise<ObservationsFor<T>> {
-    const raw = expectObject(
-      await this.#http.get({
-        path: `/station/${segment(stationId, "stationId")}/observations/${oneOf<ObservationTimeSteps>(timeSteps, TIME_STEPS, "timeSteps")}`,
-        query: { threshold: options?.threshold },
-        ...requestOptions(options),
-      }),
-      "observations",
-    );
+    options?: ObservationOptions & NormalizedOption,
+  ): Promise<ObservationsFor<T>>;
+  /** Observation history, exactly as the API sent it. */
+  observations(
+    stationId: string,
+    timeSteps: ObservationTimeSteps,
+    options: ObservationOptions & RawOption,
+  ): Promise<RawObservations>;
+  async observations(
+    stationId: string,
+    timeSteps: ObservationTimeSteps,
+    options?: ObservationOptions & MaybeRaw,
+  ): Promise<unknown> {
+    const body = await this.#http.get({
+      path: `/station/${segment(stationId, "stationId")}/observations/${oneOf<ObservationTimeSteps>(timeSteps, TIME_STEPS, "timeSteps")}`,
+      query: { threshold: options?.threshold },
+      ...requestOptions(options),
+    });
+    if (options?.raw) return body;
+    const raw = expectObject(body, "observations");
     return {
       ...header(raw),
       data: toArray<Json>(raw.data).map(observation),
-    } as unknown as ObservationsFor<T>;
+    };
   }
 }

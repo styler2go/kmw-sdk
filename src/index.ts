@@ -21,7 +21,7 @@ export {
   type RequestOptions,
   type RetryOptions,
 } from "./http.js";
-export type { CallOptions, UnitOptions } from "./internal.js";
+export type { CallOptions, NormalizedOption, RawOption, UnitOptions } from "./internal.js";
 export type { RateLimitInfo } from "./rate-limit.js";
 export type {
   ClimateHeatmapOptions,
@@ -42,6 +42,7 @@ export type * from "./types/common.js";
 export type * from "./types/current.js";
 export type * from "./types/forecast.js";
 export type * from "./types/photos.js";
+export type * from "./types/raw.js";
 export type * from "./types/stations.js";
 export type * from "./types/tools.js";
 export * from "./units.js";
