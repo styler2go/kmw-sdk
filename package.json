@@ -54,6 +54,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:smoke": "node --test test/smoke/esm.test.mjs test/smoke/cjs.test.cjs",
     "test:live": "KACHELMANN_LIVE_TEST=1 vitest run --project live",
     "capture-fixtures": "node scripts/capture-fixtures.ts",
     "lint": "biome check .",
@@ -69,6 +70,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^2.6.9",
+    "@changesets/changelog-github": "^2.0.0",
     "@changesets/cli": "^3.1.0",
     "@types/node": "^26.6.11",
     "publint": "^0.3.25",

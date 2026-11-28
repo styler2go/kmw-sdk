@@ -1,0 +1,46 @@
+# Opens a "Version Packages" PR from pending changesets; merging it publishes
+# to npm via trusted publishing (OIDC) with provenance. No npm token needed.
+# One-time setup: see CONTRIBUTING.md, section "Releases".
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  release:
+    # Never runs in forks.
+    if: github.repository == 'styler2go/kmw-sdk'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write # version commits and tags
+      pull-requests: write # "Version Packages" PR
+      id-token: write # npm trusted publishing + provenance
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          # Node 24 ships npm 11, which supports trusted publishing.
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx vitest run --project unit
+      - name: Version PR or publish
+        uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+          publish: npm run release
+          title: "chore: version packages"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
