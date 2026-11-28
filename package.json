@@ -1,7 +1,7 @@
 {
-  "name": "kachelmann",
+  "name": "@kmw/sdk",
   "version": "0.0.0",
-  "description": "Typed, zero-dependency TypeScript client for the Kachelmannwetter / Meteologix weather API (v02).",
+  "description": "Typed, zero-dependency TypeScript client for the Kachelmannwetter weather API (v02).",
   "keywords": [
     "kachelmann",
     "kachelmannwetter",
@@ -12,8 +12,16 @@
     "sdk",
     "typescript"
   ],
+  "homepage": "https://github.com/styler2go/kmw-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/styler2go/kmw-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/styler2go/kmw-sdk.git"
+  },
   "license": "MIT",
-  "author": "IsntFunny",
+  "author": "styler2go",
   "type": "module",
   "sideEffects": false,
   "engines": {
