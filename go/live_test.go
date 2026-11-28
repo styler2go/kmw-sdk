@@ -126,6 +126,24 @@ func TestLiveTools(t *testing.T) {
 	}
 }
 
+// TestLiveWeatherSymbolWithoutKey documents that the symbol endpoint needs no
+// key, which WeatherSymbolURL relies on.
+func TestLiveWeatherSymbolWithoutKey(t *testing.T) {
+	_, ctx := liveClient(t)
+	t.Setenv(kmw.APIKeyEnv, "")
+	anonymous, err := kmw.NewClient()
+	if err != nil {
+		t.Fatal(err)
+	}
+	svg, err := anonymous.Tools.WeatherSymbol(ctx, "sunshine")
+	if err != nil {
+		t.Fatalf("weatherSymbol without key: %v", err)
+	}
+	if !strings.Contains(svg, "<svg") {
+		t.Error("weather symbol is not an SVG")
+	}
+}
+
 func TestLiveClimate(t *testing.T) {
 	client, ctx := liveClient(t)
 	results, err := client.Experimental.Climate.Search(ctx, "Berlin")
