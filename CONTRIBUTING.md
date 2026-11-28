@@ -3,7 +3,7 @@
 Thanks for helping! Issues and pull requests are welcome at
 <https://github.com/styler2go/kmw-sdk>.
 
-The repository holds one SDK per language (`typescript/`, `go/`, …) plus shared files:
+The repository holds one SDK per language (`typescript/`, `go/`, `php/`) plus shared files:
 the OpenAPI spec in `docs/api/_doc.json` and the synthetic fixtures and test cases in `conformance/`.
 A behaviour change belongs in every SDK and in `conformance/`.
 
@@ -35,6 +35,23 @@ KACHELMANN_LIVE_TEST=1 KACHELMANN_API_KEY=your-key go test -run Live ./...  # op
 ```
 
 The module uses only the standard library. Keep it that way.
+
+## PHP
+
+Run these in `php/` (PHP 8.3+ with `ext-curl`; CI checks 8.3, 8.4 and 8.5):
+
+```sh
+composer install
+composer validate --strict
+composer lint      # php -l on every file
+composer analyse   # PHPStan, level max, no baseline
+composer cs        # PHP-CS-Fixer, PER-CS (composer cs:fix fixes it)
+composer test      # unit tests and the conformance suite, no network, no API key
+KACHELMANN_API_KEY=your-key composer test:live  # opt-in live tests
+```
+
+The package needs only `ext-curl` and `ext-json` at runtime. The PSR interfaces are dev dependencies; keep it that way.
+Do not commit `composer.lock`.
 
 ## Conformance suite
 
@@ -116,3 +133,23 @@ The module path is `github.com/styler2go/kmw-sdk/go`. A module in a subdirectory
    `GOPROXY=proxy.golang.org go list -m github.com/styler2go/kmw-sdk/go@v0.1.0` once.
 
 Stay on `v0.x` while the API may change. A `v2` or later requires the module path `github.com/styler2go/kmw-sdk/go/v2`.
+
+### Composer package (PHP)
+
+Packagist needs `composer.json` at the repository root, so `php/` is published through a read-only mirror,
+`styler2go/kmw-sdk-php`.
+
+1. In `php/`, run `composer validate --strict`, `composer lint`, `composer analyse`, `composer cs` and `composer test`.
+2. Tag the release commit on `main`: `git tag php/v0.1.0`.
+3. Split `php/` into the mirror and tag it there:
+   ```sh
+   git subtree split --prefix=php -b php-split
+   git push git@github.com:styler2go/kmw-sdk-php.git php-split:main
+   ```
+   Then tag `v0.1.0` on the mirror.
+4. One-time setup: create the mirror repository, submit it on packagist.org as `kmw/sdk` (check first that the vendor
+   name `kmw` is free or yours) and enable the GitHub hook, so new mirror tags appear automatically.
+
+Stay on `v0.x` while the API may change. Never commit to the mirror directly.
+
+Releases of all packages happen only after the maintainer explicitly approves them.

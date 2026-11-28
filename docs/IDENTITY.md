@@ -9,6 +9,8 @@ replace them in every file listed under "Used in".
 | npm package     | `@kmw/sdk`                                             |
 | npm scope       | `kmw` (ownership must be verified: `npm org ls kmw`)   |
 | Go module       | `github.com/styler2go/kmw-sdk/go` (follows the repo)   |
+| Composer package| `kmw/sdk` (Packagist vendor `kmw` must be verified)    |
+| PHP mirror repo | `styler2go/kmw-sdk-php` (read-only split of `php/`)    |
 | Author / ©      | `styler2go`                                            |
 | GitHub owner    | `styler2go`                                            |
 | GitHub repo     | `kmw-sdk` → `https://github.com/styler2go/kmw-sdk`     |
@@ -19,8 +21,9 @@ replace them in every file listed under "Used in".
 
 - `typescript/package.json`: `name`, `author`, `homepage`, `bugs`, `repository`
 - `go/go.mod`: module path; its imports in `go/*_test.go` and `go/README.md`
-- `LICENSE`, `typescript/LICENSE`, `go/LICENSE`: copyright line
-- `README.md`, `typescript/README.md`, `go/README.md`: title, install command, badges, import examples
+- `php/composer.json`: `name`, `authors`, `homepage`, `support`
+- `LICENSE`, `typescript/LICENSE`, `go/LICENSE`, `php/LICENSE`: copyright line
+- `README.md`, `typescript/README.md`, `go/README.md`, `php/README.md`: title, install command, badges, import examples
 - `CONTRIBUTING.md`, `SECURITY.md`: repository links
 - `typescript/.changeset/config.json`: `changelog` repo (`styler2go/kmw-sdk`)
 - `.github/workflows/release.yml`: `if: github.repository == 'styler2go/kmw-sdk'`
@@ -31,5 +34,5 @@ The npm package name is not used at runtime, so `typescript/src/` needs no chang
 Quick check for leftovers after a rename:
 
 ```sh
-git grep -nE "@kmw/sdk|styler2go|kmw-sdk"
+git grep -nE "@kmw/sdk|kmw/sdk|styler2go|kmw-sdk"
 ```
