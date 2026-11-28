@@ -62,6 +62,19 @@ try {
 }
 ```
 
+### Enterprise authentication (Basic / Bearer)
+
+The API also documents HTTP Basic and Bearer authentication, but only
+"for internal and enterprise use". **Use it only if Meteologix told you to**; everyone else uses an API key.
+
+```ts
+const client = new Kachelmann({ auth: { type: "bearer", token: "<token from Meteologix>" } });
+// or: { type: "basic", username: "…", password: "…" }
+```
+
+With `auth`, the client sends an `Authorization` header instead of `X-API-Key`. Don't pass `apiKey` as well;
+`KACHELMANN_API_KEY` is ignored. This SDK's tests check the headers only, not a live enterprise account.
+
 ## Endpoints
 
 | Method | Endpoint | Returns |
@@ -177,7 +190,7 @@ try {
 }
 ```
 
-Error messages never contain your API key. The key is sent only in the `X-API-Key` header, never in a URL.
+Error messages never contain your API key or enterprise credentials. They are sent only in a header (`X-API-Key` or `Authorization`), never in a URL.
 
 ## Timeouts, retries and cancellation
 

@@ -1,3 +1,4 @@
+export type { BasicAuth, BearerAuth, EnterpriseAuth } from "./auth.js";
 export { type ExperimentalApi, Kachelmann, type KachelmannOptions } from "./client.js";
 export {
   ApiError,

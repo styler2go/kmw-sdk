@@ -1,3 +1,4 @@
+import { type EnterpriseAuth, resolveCredentials } from "./auth.js";
 import { DEFAULT_BASE_URL, DEFAULT_TIMEOUT, HttpClient, type RetryOptions } from "./http.js";
 import {
   coordinatesPath,
@@ -43,6 +44,16 @@ export interface KachelmannOptions<U extends UnitSystem = "metric"> {
    * the photo endpoints work without a key.
    */
   readonly apiKey?: string | undefined;
+  /**
+   * **Enterprise only.** Basic or Bearer authentication instead of an API key.
+   * The API documents both as "currently for internal and enterprise use
+   * only": use them only if Meteologix told you to. When set, `apiKey` must be
+   * omitted and `KACHELMANN_API_KEY` is ignored. Not verified against the live
+   * API by this SDK's tests.
+   * @example
+   * new Kachelmann({ auth: { type: "bearer", token: "<token from Meteologix>" } });
+   */
+  readonly auth?: EnterpriseAuth | undefined;
   /** Default system of units for forecasts and current weather. Default: `"metric"`. */
   readonly units?: U;
   /** API base URL. Default: `https://api.kachelmannwetter.com/v02`. */
@@ -128,7 +139,7 @@ export class Kachelmann<U extends UnitSystem = "metric"> {
     }
     this.#units = units;
     this.#http = new HttpClient({
-      apiKey: options.apiKey?.trim() || envApiKey(),
+      credentials: resolveCredentials(options.apiKey, options.auth, envApiKey),
       baseUrl: (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, ""),
       timeout: nonNegative(options.timeout, DEFAULT_TIMEOUT, "timeout"),
       retry: resolveRetry(options.retry),

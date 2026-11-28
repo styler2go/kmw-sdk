@@ -1,3 +1,4 @@
+import type { Credentials } from "./auth.js";
 import {
   type ApiError,
   ConnectionError,
@@ -54,11 +55,11 @@ export interface RequestOptions {
 }
 
 /**
- * How a request authenticates:
- * - `"required"`: send the API key; fail with {@link MissingApiKeyError} before
- *   any network traffic if none is configured.
- * - `"optional"`: send the API key if one is configured.
- * - `"none"`: never send the API key (endpoints that are public).
+ * How a request authenticates (API key, or enterprise Basic/Bearer auth):
+ * - `"required"`: send the credentials; fail with {@link MissingApiKeyError}
+ *   before any network traffic if none are configured.
+ * - `"optional"`: send the credentials if some are configured.
+ * - `"none"`: never send credentials (endpoints that are public).
  */
 export type AuthMode = "required" | "optional" | "none";
 
@@ -72,7 +73,7 @@ export interface InternalRequest extends RequestOptions {
 }
 
 export interface HttpClientConfig {
-  readonly apiKey: string | undefined;
+  readonly credentials: Credentials | undefined;
   readonly baseUrl: string;
   readonly timeout: number;
   readonly retry: Required<RetryOptions>;
@@ -165,8 +166,9 @@ export class HttpClient {
     }
     headers.Accept = request.accept ?? "application/json";
     const auth = request.auth ?? "required";
-    if (auth === "required" && !this.#config.apiKey) throw new MissingApiKeyError();
-    if (auth !== "none" && this.#config.apiKey) headers["X-API-Key"] = this.#config.apiKey;
+    const credentials = this.#config.credentials;
+    if (auth === "required" && !credentials) throw new MissingApiKeyError();
+    if (auth !== "none" && credentials) headers[credentials.header] = credentials.value;
 
     const controller = new AbortController();
     let timedOut = false;

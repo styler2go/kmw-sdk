@@ -130,8 +130,9 @@ export class ConnectionError extends KachelmannError {
 }
 
 /**
- * A request needs an API key, but none was configured. Thrown before any
- * network traffic. Pass `apiKey` to the client or set `KACHELMANN_API_KEY`.
+ * A request needs an API key, but none was configured (neither `apiKey`,
+ * `KACHELMANN_API_KEY` nor enterprise `auth`). Thrown before any network
+ * traffic.
  */
 export class MissingApiKeyError extends KachelmannError {
   override name = "MissingApiKeyError";
