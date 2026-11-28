@@ -8,6 +8,7 @@ replace them in every file listed under "Used in".
 | --------------- | ------------------------------------------------------ |
 | npm package     | `@kmw/sdk`                                             |
 | npm scope       | `kmw` (ownership must be verified: `npm org ls kmw`)   |
+| Go module       | `github.com/styler2go/kmw-sdk/go` (follows the repo)   |
 | Author / ©      | `styler2go`                                            |
 | GitHub owner    | `styler2go`                                            |
 | GitHub repo     | `kmw-sdk` → `https://github.com/styler2go/kmw-sdk`     |
@@ -17,14 +18,15 @@ replace them in every file listed under "Used in".
 ## Used in
 
 - `typescript/package.json`: `name`, `author`, `homepage`, `bugs`, `repository`
-- `LICENSE`, `typescript/LICENSE`: copyright line
-- `README.md`, `typescript/README.md`: title, install command, badges, import examples
+- `go/go.mod`: module path; its imports in `go/*_test.go` and `go/README.md`
+- `LICENSE`, `typescript/LICENSE`, `go/LICENSE`: copyright line
+- `README.md`, `typescript/README.md`, `go/README.md`: title, install command, badges, import examples
 - `CONTRIBUTING.md`, `SECURITY.md`: repository links
 - `typescript/.changeset/config.json`: `changelog` repo (`styler2go/kmw-sdk`)
 - `.github/workflows/release.yml`: `if: github.repository == 'styler2go/kmw-sdk'`
 - `typescript/CHANGELOG.md`, `typescript/.changeset/initial-release.md`: package name
 
-The package name is not used at runtime, so `src/` needs no change.
+The npm package name is not used at runtime, so `typescript/src/` needs no change. The Go module path is: moving the repository changes the import path for Go users.
 
 Quick check for leftovers after a rename:
 

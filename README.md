@@ -14,6 +14,7 @@ Each SDK is written by hand for its language and covers the same features:
 | Language | Directory | Package | Status |
 | --- | --- | --- | --- |
 | TypeScript / JavaScript | [`typescript/`](typescript) | `@kmw/sdk` (npm) | in development |
+| Go | [`go/`](go) | `github.com/styler2go/kmw-sdk/go` (Go module) | in development |
 
 > These are unofficial clients. They are not affiliated with Kachelmann GmbH or Meteologix AG.
 > Using the API requires your own subscription and API key; their
@@ -26,6 +27,7 @@ Each SDK is written by hand for its language and covers the same features:
 | `docs/api/_doc.json` | The OpenAPI spec, the source of truth for paths, fields and units |
 | `conformance/` | Synthetic fixtures and test cases that every SDK must pass |
 | `typescript/` | The TypeScript SDK |
+| `go/` | The Go SDK |
 
 ## Contributing
 

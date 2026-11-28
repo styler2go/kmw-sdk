@@ -3,7 +3,7 @@
 Thanks for helping! Issues and pull requests are welcome at
 <https://github.com/styler2go/kmw-sdk>.
 
-The repository holds one SDK per language (`typescript/`, …) plus shared files:
+The repository holds one SDK per language (`typescript/`, `go/`, …) plus shared files:
 the OpenAPI spec in `docs/api/_doc.json` and the synthetic fixtures and test cases in `conformance/`.
 A behaviour change belongs in every SDK and in `conformance/`.
 
@@ -22,6 +22,26 @@ npm run test:smoke  # node:test against the built bundles (works on Node.js 20)
 ```
 
 The published package supports Node.js 20+. Development needs Node.js 22.18+ because the tooling (vitest, tsdown, changesets) requires it and the scripts in `scripts/` run TypeScript directly. CI checks Node.js 20, 22 and 24 with `test:smoke`.
+
+## Go
+
+Run these in `go/` (Go 1.25+; CI checks `oldstable` and `stable`):
+
+```sh
+gofmt -l .           # must print nothing
+go vet ./...
+go test -race ./...  # unit tests and the conformance suite, no network, no API key
+KACHELMANN_LIVE_TEST=1 KACHELMANN_API_KEY=your-key go test -run Live ./...  # opt-in live tests
+```
+
+The module uses only the standard library. Keep it that way.
+
+## Conformance suite
+
+`conformance/cases/*.json` describe requests, normalized results and errors in a language-neutral way;
+see [conformance/README.md](conformance/README.md). Every SDK runs them in its unit tests. After changing a case or a
+fixture, regenerate the golden results with `UPDATE_CONFORMANCE=1 npx vitest run --project unit test/conformance.test.ts`
+in `typescript/` and review the diff.
 
 ## Ground rules
 
@@ -85,3 +105,14 @@ One-time setup by the maintainer:
 2. Publish `0.1.0` once manually (`npm publish --access public`), or create the package on npmjs.com.
 3. On npmjs.com, open the package settings, find "Trusted publishing" and add GitHub Actions: repository `styler2go/kmw-sdk`, workflow `release.yml`, environment `npm`.
 4. On GitHub, create the environment `npm` and allow GitHub Actions to create pull requests (Settings → Actions → General).
+
+### Go module
+
+The module path is `github.com/styler2go/kmw-sdk/go`. A module in a subdirectory is versioned with prefixed tags:
+
+1. Run `gofmt -l .`, `go vet ./...` and `go test -race ./...` in `go/`.
+2. Tag the release commit on `main`: `git tag go/v0.1.0 && git push origin go/v0.1.0`.
+3. Users install it with `go get github.com/styler2go/kmw-sdk/go@v0.1.0`. To list the version on pkg.go.dev right away, run
+   `GOPROXY=proxy.golang.org go list -m github.com/styler2go/kmw-sdk/go@v0.1.0` once.
+
+Stay on `v0.x` while the API may change. A `v2` or later requires the module path `github.com/styler2go/kmw-sdk/go/v2`.
