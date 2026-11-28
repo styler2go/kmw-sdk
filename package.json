@@ -1,0 +1,73 @@
+{
+  "name": "kachelmann",
+  "version": "0.0.0",
+  "description": "Typed, zero-dependency TypeScript client for the Kachelmannwetter / Meteologix weather API (v02).",
+  "keywords": [
+    "kachelmann",
+    "kachelmannwetter",
+    "meteologix",
+    "weather",
+    "forecast",
+    "weather-api",
+    "sdk",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "IsntFunny",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "KACHELMANN_LIVE_TEST=1 vitest run --project live",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "generate": "npx -y -p typescript@5.9.3 -p openapi-typescript@7.13.0 openapi-typescript docs/api/_doc.json -o src/generated/openapi.ts",
+    "check:package": "publint && attw --pack .",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@biomejs/biome": "^2.6.9",
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^26.6.11",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
