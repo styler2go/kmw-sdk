@@ -1,0 +1,236 @@
+[
+  {
+    "id": "photos-counts",
+    "description": "counts() returns the per-day counts and never sends the key",
+    "call": {
+      "method": "photos.counts",
+      "args": []
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "photos-counts"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/community/weatherphotos/counts",
+          "query": {},
+          "absentHeaders": [
+            "x-api-key",
+            "authorization"
+          ]
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "photos-counts-keyless",
+    "description": "counts() works without an API key",
+    "client": {
+      "apiKey": ""
+    },
+    "call": {
+      "method": "photos.counts",
+      "args": []
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "photos-counts"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/community/weatherphotos/counts",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "photos-list",
+    "description": "list() requests GeoJSON and returns the feature properties",
+    "call": {
+      "method": "photos.list",
+      "args": [
+        {
+          "from": "2030-01-01",
+          "to": "2030-01-02",
+          "windUnit": "kmh",
+          "units": "imperial"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "photos-list"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/community/weatherphotos/list",
+          "query": {
+            "startDate": "2030-01-01",
+            "endDate": "2030-01-02",
+            "format": "geojson",
+            "windUnit": "kmh",
+            "lengthUnit": "anglo"
+          },
+          "absentHeaders": [
+            "x-api-key"
+          ]
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "photos-list-metric",
+    "description": "list() maps metric units",
+    "call": {
+      "method": "photos.list",
+      "args": [
+        {
+          "from": "2030-01-01",
+          "to": "2030-01-01",
+          "units": "metric"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "photos-list"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/community/weatherphotos/list",
+          "query": {
+            "startDate": "2030-01-01",
+            "endDate": "2030-01-01",
+            "format": "geojson",
+            "lengthUnit": "metrisch"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "photos-list-invalid-date",
+    "description": "list() validates dates",
+    "call": {
+      "method": "photos.list",
+      "args": [
+        {
+          "from": "01.01.2030",
+          "to": "2030-01-01"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "photos-list"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "photos-get",
+    "description": "get() unwraps the photo",
+    "call": {
+      "method": "photos.get",
+      "args": [
+        "ph-0001"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "photos-detail"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/community/weatherphotos/ph-0001",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "photos-status-not-success",
+    "description": "Rejects a response whose status is not success",
+    "call": {
+      "method": "photos.counts",
+      "args": []
+    },
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "status": "error",
+          "message": "nope"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/community/weatherphotos/counts",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "InvalidResponse"
+      }
+    }
+  },
+  {
+    "id": "photos-get-missing",
+    "description": "Maps a missing photo to NotFound",
+    "call": {
+      "method": "photos.get",
+      "args": [
+        "missing"
+      ]
+    },
+    "responses": [
+      {
+        "status": 404,
+        "body": {
+          "status": "error"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/community/weatherphotos/missing",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "NotFound",
+        "status": 404
+      }
+    }
+  }
+]

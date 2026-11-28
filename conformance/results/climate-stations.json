@@ -1,0 +1,35 @@
+{
+  "stations": [
+    {
+      "member": "example_daily",
+      "country": "XX",
+      "station": "ex-00001",
+      "title": "Example Climate Station",
+      "lat": 12.5,
+      "lon": -30.25,
+      "start": "1900-01-01 00:00:00+00",
+      "max": 35.5,
+      "max_time": "2020-07-01 00:00:00+00",
+      "years": 120,
+      "availability": 0.95,
+      "quality": 0.9,
+      "details": {
+        "tlmean": [
+          {
+            "x": 1900,
+            "x2": 2020
+          }
+        ]
+      }
+    }
+  ],
+  "cities": [
+    {
+      "name": "Example City",
+      "lat": 12,
+      "lng": -30,
+      "country": "XX",
+      "population": 100000
+    }
+  ]
+}

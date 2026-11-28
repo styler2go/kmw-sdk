@@ -1,0 +1,41 @@
+{
+  "lat": 12.5,
+  "lon": -30.25,
+  "timeZone": "Etc/GMT+2",
+  "systemOfUnits": "imperial",
+  "run": "2030-01-01T00:00:00+00:00",
+  "nextRun": "2030-01-01T12:00:00+00:00",
+  "data": {
+    "0": {
+      "dateTime": "2030-01-01",
+      "isWeekend": false,
+      "weekday": "Tue",
+      "tempMax": 75.2,
+      "tempMin": 67.6,
+      "prec": 0.04,
+      "precProb1mm": 30,
+      "cloudCoverageEighths": 4,
+      "cloudWord": "scattered",
+      "weatherSymbol": "partlycloudy",
+      "risks": []
+    },
+    "1": {
+      "dateTime": "2030-01-02",
+      "isWeekend": false,
+      "weekday": "Wed",
+      "tempMax": 76,
+      "tempMin": 68,
+      "prec": 0,
+      "precProb1mm": 5,
+      "cloudCoverageEighths": 1,
+      "cloudWord": "few",
+      "weatherSymbol": "sunshine",
+      "risks": {
+        "0": {
+          "type": "wind",
+          "weatherSymbol": null
+        }
+      }
+    }
+  }
+}

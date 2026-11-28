@@ -1,0 +1,206 @@
+[
+  {
+    "id": "tools-astronomy",
+    "description": "astronomy() turns dailyData into a list",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "tools-astronomy-raw",
+    "description": "astronomy() raw",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "tools-weather-symbol",
+    "description": "weatherSymbol() returns the SVG text and sends the key if configured",
+    "call": {
+      "method": "tools.weatherSymbol",
+      "args": [
+        "partlycloudy_night"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>",
+        "headers": {
+          "content-type": "image/svg+xml"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/weatherSymbol/partlycloudy_night.svg",
+          "query": {},
+          "headers": {
+            "x-api-key": "test-key-not-real",
+            "accept": "image/svg+xml"
+          }
+        }
+      ],
+      "result": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>"
+    }
+  },
+  {
+    "id": "tools-weather-symbol-keyless",
+    "description": "weatherSymbol() works without an API key",
+    "client": {
+      "apiKey": ""
+    },
+    "call": {
+      "method": "tools.weatherSymbol",
+      "args": [
+        "sun"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/weatherSymbol/sun.svg",
+          "query": {},
+          "absentHeaders": [
+            "x-api-key",
+            "authorization"
+          ]
+        }
+      ],
+      "result": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>"
+    }
+  },
+  {
+    "id": "tools-weather-symbol-url",
+    "description": "weatherSymbolUrl() builds a URL without a request",
+    "call": {
+      "method": "tools.weatherSymbolUrl",
+      "args": [
+        "sun"
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "https://api.kachelmannwetter.com/v02/tools/weatherSymbol/sun.svg"
+    }
+  },
+  {
+    "id": "tools-weather-symbol-invalid-1",
+    "description": "Rejects the symbol \"../x\"",
+    "call": {
+      "method": "tools.weatherSymbol",
+      "args": [
+        "../x"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "tools-weather-symbol-invalid-2",
+    "description": "Rejects the symbol \"a b\"",
+    "call": {
+      "method": "tools.weatherSymbol",
+      "args": [
+        "a b"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "tools-weather-symbol-invalid-3",
+    "description": "Rejects the symbol \"\"",
+    "call": {
+      "method": "tools.weatherSymbol",
+      "args": [
+        ""
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  }
+]

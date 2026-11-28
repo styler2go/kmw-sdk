@@ -1,0 +1,1180 @@
+[
+  {
+    "id": "auth-api-key-header",
+    "description": "Sends the API key as X-API-Key header, never in the URL",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {},
+          "headers": {
+            "x-api-key": "test-key-not-real",
+            "accept": "application/json"
+          },
+          "absentHeaders": [
+            "authorization"
+          ]
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "auth-missing-key",
+    "description": "Fails before any request when no key is configured",
+    "client": {
+      "apiKey": ""
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "MissingApiKey"
+      }
+    }
+  },
+  {
+    "id": "auth-custom-headers-cannot-set-credentials",
+    "description": "Custom headers are sent, but cannot set X-API-Key or Authorization",
+    "client": {
+      "headers": {
+        "X-API-Key": "other",
+        "Authorization": "Bearer other",
+        "X-Trace": "1"
+      }
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {},
+          "headers": {
+            "x-api-key": "test-key-not-real",
+            "x-trace": "1"
+          },
+          "absentHeaders": [
+            "authorization"
+          ]
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "error-http-400",
+    "description": "Maps HTTP 400 to BadRequest",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 400,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "BadRequest",
+        "status": 400,
+        "messageContains": [
+          "HTTP 400",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-http-401",
+    "description": "Maps HTTP 401 to Authentication",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 401,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "Authentication",
+        "status": 401,
+        "messageContains": [
+          "HTTP 401",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-http-403",
+    "description": "Maps HTTP 403 to PermissionDenied",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 403,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "PermissionDenied",
+        "status": 403,
+        "messageContains": [
+          "HTTP 403",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-http-404",
+    "description": "Maps HTTP 404 to NotFound",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 404,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "NotFound",
+        "status": 404,
+        "messageContains": [
+          "HTTP 404",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-http-429",
+    "description": "Maps HTTP 429 to RateLimit",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 429,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "RateLimit",
+        "status": 429,
+        "messageContains": [
+          "HTTP 429",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-http-500",
+    "description": "Maps HTTP 500 to Server",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 500,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "Server",
+        "status": 500,
+        "messageContains": [
+          "HTTP 500",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-http-503",
+    "description": "Maps HTTP 503 to Server",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 503,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "Server",
+        "status": 503,
+        "messageContains": [
+          "HTTP 503",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-http-418",
+    "description": "Maps HTTP 418 to Api",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 418,
+        "body": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "Api",
+        "status": 418,
+        "messageContains": [
+          "HTTP 418",
+          "Problem: Something is off"
+        ],
+        "problem": {
+          "title": "Problem",
+          "detail": "Something is off"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-403-locations-hint",
+    "description": "A 403 message names the API locations and other causes",
+    "call": {
+      "method": "forecast.threeDay",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 403,
+        "body": {
+          "title": "AccessDenied",
+          "detail": "You do not have enough rights to access this ressource"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/3day",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "error": {
+        "type": "PermissionDenied",
+        "status": 403,
+        "messageContains": [
+          "AccessDenied: You do not have enough rights",
+          "Manage API locations",
+          "https://accounts.meteologix.com/subscriptions",
+          "radius above 25 km"
+        ]
+      }
+    }
+  },
+  {
+    "id": "error-invalid-json",
+    "description": "A 2xx body that is not JSON",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "text": "not json"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "InvalidResponse"
+      }
+    }
+  },
+  {
+    "id": "error-unexpected-shape",
+    "description": "A JSON array where an object is expected",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "body": [
+          1,
+          2
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "InvalidResponse"
+      }
+    }
+  },
+  {
+    "id": "error-network",
+    "description": "A network failure becomes a Connection error",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "networkError": true
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "Connection"
+      }
+    }
+  },
+  {
+    "id": "rate-limit-headers",
+    "description": "Records the x-ratelimit headers of the last response",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy",
+        "headers": {
+          "x-ratelimit-limit": "700",
+          "x-ratelimit-remaining": "623"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true,
+      "rateLimit": {
+        "limit": 700,
+        "remaining": 623
+      }
+    }
+  },
+  {
+    "id": "retry-off-by-default",
+    "description": "Does not retry by default",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 503,
+        "body": {
+          "title": "Unavailable"
+        }
+      },
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "Server",
+        "status": 503
+      }
+    }
+  },
+  {
+    "id": "retry-5xx-and-network",
+    "description": "Retries 5xx and connection errors when enabled",
+    "client": {
+      "retry": {
+        "retries": 2,
+        "minDelay": 0,
+        "maxDelay": 0
+      }
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 503,
+        "body": {
+          "title": "Unavailable"
+        }
+      },
+      {
+        "networkError": true
+      },
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        },
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        },
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "retry-not-client-errors",
+    "description": "Does not retry 4xx responses",
+    "client": {
+      "retry": {
+        "retries": 2,
+        "minDelay": 0,
+        "maxDelay": 0
+      }
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 400,
+        "body": {
+          "title": "Bad"
+        }
+      },
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "BadRequest",
+        "status": 400
+      }
+    }
+  },
+  {
+    "id": "retry-429-beyond-max-delay",
+    "description": "A 429 whose retry-after lies beyond maxDelay is not retried",
+    "client": {
+      "retry": {
+        "retries": 1,
+        "minDelay": 0,
+        "maxDelay": 1000
+      }
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 429,
+        "headers": {
+          "x-ratelimit-retry-after": "2999-01-01T00:00:00Z"
+        },
+        "body": {
+          "title": "Too Many Requests"
+        }
+      },
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "error": {
+        "type": "RateLimit",
+        "status": 429,
+        "retryAfter": "2999-01-01T00:00:00Z"
+      }
+    }
+  },
+  {
+    "id": "retry-429-passed",
+    "description": "A 429 whose retry-after has passed is retried",
+    "client": {
+      "retry": {
+        "retries": 1,
+        "minDelay": 0,
+        "maxDelay": 1000
+      }
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 429,
+        "headers": {
+          "x-ratelimit-retry-after": "2000-01-01T00:00:00Z"
+        },
+        "body": {
+          "title": "Too Many Requests"
+        }
+      },
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        },
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "base-url-custom",
+    "description": "Uses a custom base URL without its trailing slash",
+    "client": {
+      "baseUrl": "https://proxy.example.invalid/kmw/"
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "origin": "https://proxy.example.invalid",
+          "path": "/kmw/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "location-invalid-1",
+    "description": "Rejects {\"lat\": 91, \"lon\": 0} without a request",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": 91,
+          "lon": 0
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "location-invalid-2",
+    "description": "Rejects {\"lat\": -90.5, \"lon\": 0} without a request",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": -90.5,
+          "lon": 0
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "location-invalid-3",
+    "description": "Rejects {\"lat\": 0, \"lon\": -181} without a request",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": 0,
+          "lon": -181
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "location-invalid-4",
+    "description": "Rejects {\"lat\": 0, \"lon\": 180.5} without a request",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": 0,
+          "lon": 180.5
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "location-invalid-5",
+    "description": "Rejects {\"lat\": 0} without a request",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": 0
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "location-lng",
+    "description": "Accepts { lat, lng }",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lng": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "location-lon-and-lng-agree",
+    "description": "Accepts lon and lng if they agree",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25,
+          "lng": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "location-lon-lng-conflict",
+    "description": "Rejects lon and lng that differ",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25,
+          "lng": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "location-edges",
+    "description": "Accepts the edges of the valid range",
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": -90,
+          "lon": 180
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "astronomy"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/tools/astronomy/-90/180",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "client-invalid-units",
+    "description": "Rejects unknown units when the client is created",
+    "client": {
+      "units": "kelvin"
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "client-invalid-timeout",
+    "description": "Rejects a negative timeout when the client is created",
+    "client": {
+      "timeout": -1
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "client-invalid-retries",
+    "description": "Rejects negative retries when the client is created",
+    "client": {
+      "retry": {
+        "retries": -1
+      }
+    },
+    "call": {
+      "method": "tools.astronomy",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  }
+]

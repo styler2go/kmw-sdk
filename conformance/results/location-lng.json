@@ -1,0 +1,26 @@
+{
+  "lat": 12.5,
+  "lon": -30.25,
+  "timeZone": "Etc/GMT+2",
+  "run": "2030-01-01T00:00:00+00:00",
+  "nextFullMoon": "2030-01-05T10:11:22Z",
+  "nextNewMoon": "2030-01-19T08:01:02Z",
+  "dailyData": [
+    {
+      "dateTime": "2030-01-01",
+      "sunrise": "2030-01-01T08:31:00Z",
+      "sunset": "2030-01-01T19:52:00Z",
+      "transit": "2030-01-01T14:11:00Z",
+      "civilDawn": "2030-01-01T08:09:00Z",
+      "civilDusk": "2030-01-01T20:14:00Z",
+      "nauticalDawn": null,
+      "nauticalDusk": null,
+      "astronomicalDawn": null,
+      "astronomicalDusk": null,
+      "moonIllumination": 61.5,
+      "moonPhase": 38,
+      "moonRise": "2030-01-01T15:02:00Z",
+      "moonSet": null
+    }
+  ]
+}

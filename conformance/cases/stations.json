@@ -1,0 +1,310 @@
+[
+  {
+    "id": "stations-search-radius",
+    "description": "search() sends the radius and converts string coordinates",
+    "call": {
+      "method": "stations.search",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "radius": 20
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-search"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/search/12.5/-30.25",
+          "query": {
+            "radius": "20"
+          },
+          "headers": {
+            "x-api-key": "test-key-not-real"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-search-default",
+    "description": "search() omits the radius by default",
+    "call": {
+      "method": "stations.search",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-search"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/search/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-search-raw",
+    "description": "search() raw",
+    "call": {
+      "method": "stations.search",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-search"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/search/12.5/-30.25",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-latest",
+    "description": "latest() keys values by parameter name",
+    "call": {
+      "method": "stations.latest",
+      "args": [
+        "ex-001"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-latest"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/ex-001/observations/latest",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-latest-raw",
+    "description": "latest() raw",
+    "call": {
+      "method": "stations.latest",
+      "args": [
+        "ex-001",
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-latest"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/ex-001/observations/latest",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-id-encoding",
+    "description": "Encodes a station id as one path segment",
+    "call": {
+      "method": "stations.latest",
+      "args": [
+        "a/b c"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-latest"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/a%2Fb%20c/observations/latest",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-id-empty",
+    "description": "Rejects an empty station id",
+    "call": {
+      "method": "stations.latest",
+      "args": [
+        "  "
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-latest"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "stations-observations-threshold",
+    "description": "observations() encodes thresholds and normalizes entries",
+    "call": {
+      "method": "stations.observations",
+      "args": [
+        "ex-001",
+        "10min",
+        {
+          "threshold": {
+            "temp": 0.1,
+            "prec": 2
+          }
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-observations-10min"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/ex-001/observations/10min",
+          "query": {
+            "threshold[temp]": "0.1",
+            "threshold[prec]": "2"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-observations-aggregates",
+    "description": "observations() keeps aggregate fields",
+    "call": {
+      "method": "stations.observations",
+      "args": [
+        "ex-001",
+        "1h"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-observations-1h"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/ex-001/observations/1h",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-observations-raw",
+    "description": "observations() raw",
+    "call": {
+      "method": "stations.observations",
+      "args": [
+        "ex-001",
+        "1d",
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-observations-1h"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/station/ex-001/observations/1d",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "stations-observations-invalid-time-steps",
+    "description": "Rejects unknown time steps",
+    "call": {
+      "method": "stations.observations",
+      "args": [
+        "ex-001",
+        "5min"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "station-observations-1h"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "categories": [
+    "1961-1990"
+  ],
+  "matrix": [
+    [
+      1999,
+      0,
+      -0.4
+    ],
+    [
+      2000,
+      0,
+      0.6
+    ]
+  ],
+  "request": {
+    "by": "byYear",
+    "start": "1999",
+    "end": "2000",
+    "type": "difference",
+    "param": "tlmean",
+    "reference": "1961-1990"
+  }
+}

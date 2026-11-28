@@ -1,0 +1,24 @@
+{
+  "stationId": "900001",
+  "name": "Example Station Alpha",
+  "lat": "12.51",
+  "lon": "-30.2",
+  "ele": 4,
+  "data": [
+    {
+      "dateTime": "2030-01-01T09:50:00+00:00",
+      "name": "temp",
+      "value": 23.1
+    },
+    {
+      "dateTime": "2030-01-01T09:50:00+00:00",
+      "name": "windSpeed",
+      "value": 11
+    },
+    {
+      "dateTime": "2030-01-01T09:00:00+00:00",
+      "name": "snowHeight",
+      "value": "0"
+    }
+  ]
+}

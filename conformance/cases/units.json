@@ -1,0 +1,459 @@
+[
+  {
+    "id": "units-knots-kmh",
+    "description": "knotsToKmh(10, 2)",
+    "call": {
+      "method": "units.knotsToKmh",
+      "args": [
+        10,
+        2
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 18.52
+    }
+  },
+  {
+    "id": "units-knots-mps",
+    "description": "knotsToMps(10, 2)",
+    "call": {
+      "method": "units.knotsToMps",
+      "args": [
+        10,
+        2
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 5.14
+    }
+  },
+  {
+    "id": "units-knots-mph",
+    "description": "knotsToMph(10, 1)",
+    "call": {
+      "method": "units.knotsToMph",
+      "args": [
+        10,
+        1
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 11.5
+    }
+  },
+  {
+    "id": "units-mps-kmh",
+    "description": "mpsToKmh(10)",
+    "call": {
+      "method": "units.mpsToKmh",
+      "args": [
+        10
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 36
+    }
+  },
+  {
+    "id": "units-mps-kmh-rounded",
+    "description": "mpsToKmh(4.2, 1)",
+    "call": {
+      "method": "units.mpsToKmh",
+      "args": [
+        4.2,
+        1
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 15.1
+    }
+  },
+  {
+    "id": "units-mps-knots",
+    "description": "mpsToKnots(10, 1)",
+    "call": {
+      "method": "units.mpsToKnots",
+      "args": [
+        10,
+        1
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 19.4
+    }
+  },
+  {
+    "id": "units-mph-kmh",
+    "description": "mphToKmh(10, 2)",
+    "call": {
+      "method": "units.mphToKmh",
+      "args": [
+        10,
+        2
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 16.09
+    }
+  },
+  {
+    "id": "units-kmh-mps",
+    "description": "kmhToMps(36)",
+    "call": {
+      "method": "units.kmhToMps",
+      "args": [
+        36
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 10
+    }
+  },
+  {
+    "id": "units-c-f",
+    "description": "celsiusToFahrenheit(100)",
+    "call": {
+      "method": "units.celsiusToFahrenheit",
+      "args": [
+        100
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 212
+    }
+  },
+  {
+    "id": "units-c-f-negative",
+    "description": "celsiusToFahrenheit(-40)",
+    "call": {
+      "method": "units.celsiusToFahrenheit",
+      "args": [
+        -40
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": -40
+    }
+  },
+  {
+    "id": "units-f-c",
+    "description": "fahrenheitToCelsius(32)",
+    "call": {
+      "method": "units.fahrenheitToCelsius",
+      "args": [
+        32
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 0
+    }
+  },
+  {
+    "id": "units-mm-inch",
+    "description": "mmToInch(25.4)",
+    "call": {
+      "method": "units.mmToInch",
+      "args": [
+        25.4
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 1
+    }
+  },
+  {
+    "id": "units-mm-inch-rounded",
+    "description": "mmToInch(10, 2)",
+    "call": {
+      "method": "units.mmToInch",
+      "args": [
+        10,
+        2
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 0.39
+    }
+  },
+  {
+    "id": "units-inch-mm",
+    "description": "inchToMm(2)",
+    "call": {
+      "method": "units.inchToMm",
+      "args": [
+        2
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": 50.8
+    }
+  },
+  {
+    "id": "wmo-0",
+    "description": "classifyWmoCode(0)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        0
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "none"
+    }
+  },
+  {
+    "id": "wmo-5",
+    "description": "classifyWmoCode(5)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        5
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "haze"
+    }
+  },
+  {
+    "id": "wmo-10",
+    "description": "classifyWmoCode(10)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        10
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "mist"
+    }
+  },
+  {
+    "id": "wmo-17",
+    "description": "classifyWmoCode(17)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        17
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "nearby"
+    }
+  },
+  {
+    "id": "wmo-25",
+    "description": "classifyWmoCode(25)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        25
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "recent"
+    }
+  },
+  {
+    "id": "wmo-31",
+    "description": "classifyWmoCode(31)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        31
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "duststorm"
+    }
+  },
+  {
+    "id": "wmo-38",
+    "description": "classifyWmoCode(38)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        38
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "blowingSnow"
+    }
+  },
+  {
+    "id": "wmo-45",
+    "description": "classifyWmoCode(45)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        45
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "fog"
+    }
+  },
+  {
+    "id": "wmo-51",
+    "description": "classifyWmoCode(51)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        51
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "drizzle"
+    }
+  },
+  {
+    "id": "wmo-63",
+    "description": "classifyWmoCode(63)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        63
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "rain"
+    }
+  },
+  {
+    "id": "wmo-73",
+    "description": "classifyWmoCode(73)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        73
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "snow"
+    }
+  },
+  {
+    "id": "wmo-81",
+    "description": "classifyWmoCode(81)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        81
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "showers"
+    }
+  },
+  {
+    "id": "wmo-95",
+    "description": "classifyWmoCode(95)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        95
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": "thunderstorm"
+    }
+  },
+  {
+    "id": "wmo-minus1",
+    "description": "classifyWmoCode(-1)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        -1
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": null
+    }
+  },
+  {
+    "id": "wmo-100",
+    "description": "classifyWmoCode(100)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        100
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": null
+    }
+  },
+  {
+    "id": "wmo-1_5",
+    "description": "classifyWmoCode(1.5)",
+    "call": {
+      "method": "units.classifyWmoCode",
+      "args": [
+        1.5
+      ]
+    },
+    "responses": [],
+    "expect": {
+      "requests": [],
+      "result": null
+    }
+  }
+]

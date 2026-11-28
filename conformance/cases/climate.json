@@ -1,0 +1,352 @@
+[
+  {
+    "id": "climate-stations",
+    "description": "stations() uses the frontend path, upper-cases the country and sends the key",
+    "call": {
+      "method": "experimental.climate.stations",
+      "args": [
+        "xx"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-map"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/_frontend/v2/climate/map",
+          "query": {
+            "country": "XX"
+          },
+          "headers": {
+            "x-api-key": "test-key-not-real"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "climate-stations-invalid-country",
+    "description": "stations() validates the country code",
+    "call": {
+      "method": "experimental.climate.stations",
+      "args": [
+        "DEU"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-map"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "climate-search",
+    "description": "search() trims the query",
+    "call": {
+      "method": "experimental.climate.search",
+      "args": [
+        "  Example  "
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-search"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/_frontend/climate/search",
+          "query": {
+            "query": "Example"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "climate-search-empty",
+    "description": "search() rejects an empty query",
+    "call": {
+      "method": "experimental.climate.search",
+      "args": [
+        " "
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-search"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "climate-station",
+    "description": "station() returns details, capabilities and records",
+    "call": {
+      "method": "experimental.climate.station",
+      "args": [
+        "ex-00001"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-station"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/_frontend/climate/ex-00001",
+          "query": {}
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "climate-stripes",
+    "description": "stripes() sends the chart parameters",
+    "call": {
+      "method": "experimental.climate.stripes",
+      "args": [
+        "ex-00001",
+        {
+          "param": "tlmean",
+          "type": "difference",
+          "reference": "1961-1990",
+          "start": 1999,
+          "end": 2000
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-stripes"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/_frontend/climate/ex-00001/stripes/byYear",
+          "query": {
+            "param": "tlmean",
+            "type": "difference",
+            "reference": "1961-1990",
+            "start": "1999",
+            "end": "2000"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "climate-stripes-season",
+    "description": "stripes() by season sends the season",
+    "call": {
+      "method": "experimental.climate.stripes",
+      "args": [
+        "ex-00001",
+        {
+          "param": "tlmean",
+          "by": "bySeason",
+          "season": "winter"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-stripes"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/_frontend/climate/ex-00001/stripes/bySeason",
+          "query": {
+            "param": "tlmean",
+            "seasons": "winter"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "climate-heatmap",
+    "description": "heatmap() sends the year",
+    "call": {
+      "method": "experimental.climate.heatmap",
+      "args": [
+        "ex-00001",
+        {
+          "param": "rrsum",
+          "by": "byMonth",
+          "year": 2000
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-heatmap"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/_frontend/climate/ex-00001/heatmap/byMonth",
+          "query": {
+            "param": "rrsum",
+            "year": "2000"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "climate-spaghetti",
+    "description": "spaghetti() encodes compared years with brackets",
+    "call": {
+      "method": "experimental.climate.spaghetti",
+      "args": [
+        "ex-00001",
+        {
+          "param": "tlmean",
+          "comparedYears": [
+            2020,
+            2019
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-spaghetti"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/_frontend/climate/ex-00001/spaghetti/daily",
+          "query": {
+            "param": "tlmean",
+            "comparedYear[0]": "2020",
+            "comparedYear[1]": "2019"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "climate-spaghetti-too-many-years",
+    "description": "spaghetti() accepts at most 5 years",
+    "call": {
+      "method": "experimental.climate.spaghetti",
+      "args": [
+        "ex-00001",
+        {
+          "param": "tlmean",
+          "comparedYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-spaghetti"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "climate-invalid-param",
+    "description": "Rejects an unknown parameter",
+    "call": {
+      "method": "experimental.climate.stripes",
+      "args": [
+        "ex-00001",
+        {
+          "param": "wind"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-stripes"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "climate-invalid-by",
+    "description": "Rejects a grouping the chart does not support",
+    "call": {
+      "method": "experimental.climate.heatmap",
+      "args": [
+        "ex-00001",
+        {
+          "param": "tlmean",
+          "by": "bySeason"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "climate-heatmap"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  }
+]

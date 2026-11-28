@@ -1,0 +1,431 @@
+[
+  {
+    "id": "current-metric",
+    "description": "current() sends the client's units and keys values by parameter",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/current/12.5/-30.25",
+          "query": {
+            "units": "metric"
+          },
+          "headers": {
+            "x-api-key": "test-key-not-real"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "current-units-override",
+    "description": "current() with units per call",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "units": "imperial"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/current/12.5/-30.25",
+          "query": {
+            "units": "imperial"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "current-raw",
+    "description": "current() raw returns the body unchanged",
+    "call": {
+      "method": "current",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "current"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/current/12.5/-30.25",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-standard-3h",
+    "description": "standard() requests the time steps and turns maps into lists",
+    "call": {
+      "method": "forecast.standard",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        "3h"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-standard"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/standard/3h",
+          "query": {
+            "units": "metric"
+          },
+          "headers": {
+            "x-api-key": "test-key-not-real"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-standard-raw",
+    "description": "standard() raw returns the body unchanged",
+    "call": {
+      "method": "forecast.standard",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        "1h",
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-standard"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/standard/1h",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-advanced-client-units",
+    "description": "advanced() uses the advanced path and the client's units",
+    "client": {
+      "units": "imperial"
+    },
+    "call": {
+      "method": "forecast.advanced",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        "1h"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-standard"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/advanced/1h",
+          "query": {
+            "units": "imperial"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-advanced-units-override",
+    "description": "advanced() with units per call",
+    "client": {
+      "units": "imperial"
+    },
+    "call": {
+      "method": "forecast.advanced",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        "6h",
+        {
+          "units": "metric"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-standard"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/advanced/6h",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-invalid-time-steps",
+    "description": "Rejects unknown time steps",
+    "call": {
+      "method": "forecast.standard",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        "2h"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-standard"
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "type": "InvalidArgument"
+      }
+    }
+  },
+  {
+    "id": "forecast-threeday-options",
+    "description": "threeDay() sends the v2 media type, minDays and model",
+    "call": {
+      "method": "forecast.threeDay",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "minDays": 3,
+          "model": "ICON"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-3day"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/3day",
+          "query": {
+            "units": "metric",
+            "minDays": "3",
+            "model": "ICON"
+          },
+          "headers": {
+            "accept": "application/vnd.kmw.v2+json"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-threeday-defaults",
+    "description": "threeDay() omits optional parameters",
+    "call": {
+      "method": "forecast.threeDay",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-3day"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/3day",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-threeday-raw",
+    "description": "threeDay() raw",
+    "call": {
+      "method": "forecast.threeDay",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-3day"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/3day",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-trend14days",
+    "description": "trend14Days() normalizes days and risks",
+    "call": {
+      "method": "forecast.trend14Days",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-trend14days"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/trend14days",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "golden": true
+    }
+  },
+  {
+    "id": "forecast-trend14days-raw",
+    "description": "trend14Days() raw",
+    "call": {
+      "method": "forecast.trend14Days",
+      "args": [
+        {
+          "lat": 12.5,
+          "lon": -30.25
+        },
+        {
+          "raw": true
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "fixture": "forecast-trend14days"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "path": "/v02/forecast/12.5/-30.25/trend14days",
+          "query": {
+            "units": "metric"
+          }
+        }
+      ],
+      "golden": true
+    }
+  }
+]
