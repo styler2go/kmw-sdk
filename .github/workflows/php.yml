@@ -1,0 +1,46 @@
+name: PHP
+
+on:
+  push:
+    branches: [main]
+    paths: ["php/**", "conformance/**", "docs/api/**", ".github/workflows/php.yml"]
+  pull_request:
+    paths: ["php/**", "conformance/**", "docs/api/**", ".github/workflows/php.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: php
+
+jobs:
+  check:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.4", "8.5"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: composer lint
+      - run: composer analyse
+      # Unit and conformance tests only; live tests need a key and never run in CI.
+      - run: composer test
+      - name: Code style
+        # PHP-CS-Fixer may lag behind the newest PHP release.
+        if: matrix.php == '8.3'
+        run: composer cs
