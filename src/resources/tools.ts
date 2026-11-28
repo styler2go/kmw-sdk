@@ -47,8 +47,8 @@ export class ToolsResource {
 
   /**
    * Downloads the SVG markup of a weather symbol, e.g. `"partlycloudy_night"`.
-   * The API key is sent if one is configured; whether the endpoint requires
-   * it is not documented.
+   * The API key is sent if one is configured. The endpoint also works
+   * without one (checked live, November 2026).
    */
   async weatherSymbol(symbol: WeatherSymbol, options?: CallOptions): Promise<string> {
     return this.#http.get<string>({
@@ -62,8 +62,8 @@ export class ToolsResource {
 
   /**
    * URL of a weather symbol SVG, e.g. for an `<img src>`. The URL contains no
-   * credentials. **Unconfirmed:** if the endpoint requires an API key, the URL
-   * will not work without one; use `weatherSymbol()` then.
+   * credentials; the endpoint answered without an API key in a live test
+   * (November 2026).
    */
   weatherSymbolUrl(symbol: WeatherSymbol): string {
     return this.#http.url(symbolPath(symbol));

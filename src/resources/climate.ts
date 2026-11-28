@@ -70,9 +70,8 @@ export interface ClimateSpaghettiOptions extends ClimateChartOptions {
  *
  * These endpoints are **not part of the documented v02 API**: they power the
  * climate pages of kachelmannwetter.com and may change or disappear at any
- * time. They are called with *your* API key; whether regular API keys are
- * accepted has not been verified. Expect `AuthenticationError` (401) or
- * `PermissionDeniedError` (403) if your plan does not include them.
+ * time. They are called with *your* API key. In a live test (November 2026)
+ * a regular customer key was rejected with `PermissionDeniedError` (403).
  *
  * @experimental
  */

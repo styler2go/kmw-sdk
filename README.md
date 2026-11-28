@@ -50,7 +50,7 @@ under "Manage API Keys". The Hobby plan allows two locations, 120 requests per m
 | `client.forecast.advanced(loc, "1h" \| "3h" \| "6h")` | `GET /forecast/…/advanced/{steps}` | Standard parameters plus min/max, cloud layers, radiation, snow, WMO code, symbol |
 | `client.forecast.threeDay(loc, { minDays?, model? })` | `GET /forecast/…/3day` | Day and time-of-day summaries with risks |
 | `client.forecast.trend14Days(loc)` | `GET /forecast/…/trend14days` | 14-day trend with ranges and probabilities |
-| `client.stations.search(loc, { radius? })` | `GET /station/search/{lat}/{lon}` | Nearby stations (`radius` and `distance` in km) |
+| `client.stations.search(loc, { radius? })` | `GET /station/search/{lat}/{lon}` | Nearby stations (`radius` and `distance` in km, `radius` at most 25) |
 | `client.stations.latest(id)` | `GET /station/{id}/observations/latest` | Latest values, keyed by parameter |
 | `client.stations.observations(id, "10min" \| "1h" \| "1d", { threshold? })` | `GET /station/{id}/observations/{steps}` | Raw observations (6 h) or hourly (24 h) / daily (7 d) aggregates |
 | `client.tools.astronomy(loc)` | `GET /tools/astronomy/{lat}/{lon}` | Sun and moon times for 14 days |
@@ -190,7 +190,7 @@ are marked `@experimental` and are not covered by semver.
 ### `client.climate`
 
 Climate stations, warming stripes, heatmaps and daily comparisons as shown on the website's climate time-series page.
-Requests send **your own API key**. It is **not confirmed** whether customer keys are accepted; you may get an `AuthenticationError`.
+Requests send **your own API key**. In a live test (November 2026) the API **rejected a customer key with HTTP 403** (`PermissionDeniedError`), so this module currently only works with keys the API accepts for these endpoints.
 
 ```ts
 const [hit] = await client.climate.search("Potsdam");
@@ -223,7 +223,9 @@ Liking, uploading and view counting need a user account and are not supported.
 ## Known limitations
 
 - The unit and time window of `snowAmount` are not documented (see [Units](#units)).
-- Whether `tools.weatherSymbol` needs an API key is unconfirmed. The client sends the key if one is configured and works without one.
+- `tools.weatherSymbol` works without an API key (checked live in November 2026), so `weatherSymbolUrl()` can be used in `<img src>`.
+- The station search allows a `radius` of at most 25 km (HTTP 403 above). The spec does not mention this limit.
+- The 3-day forecast also returns `precProb`, `precProb1mm` and `precProb10mm` (in %), which the spec does not document. They are typed as optional.
 - Which forecast `model` values your plan may request is not documented. Unknown model names are passed through.
 - The response types follow the OpenAPI spec. A type-level drift check fails the build when the spec changes. Real responses can still differ from the spec; please [open an issue](https://github.com/styler2go/kmw-sdk/issues) if they do.
 

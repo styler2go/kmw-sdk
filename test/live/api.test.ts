@@ -49,7 +49,7 @@ describe.skipIf(!enabled)("live API", () => {
   });
 
   it("stations.search() and latest()", async () => {
-    const stations = await client.stations.search(PLACE, { radius: 30 });
+    const stations = await client.stations.search(PLACE, { radius: 25 });
     expect(stations.length).toBeGreaterThan(0);
     station = stations[0];
     expect(typeof station?.lat).toBe("number");

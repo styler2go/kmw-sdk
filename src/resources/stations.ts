@@ -29,7 +29,10 @@ const TIME_STEPS: readonly ObservationTimeSteps[] = ["10min", "1h", "1d"];
 
 /** Options of `stations.search()`. */
 export interface StationSearchOptions extends CallOptions {
-  /** Search radius around the location. Unit: km. */
+  /**
+   * Search radius around the location. Unit: km. The API answers HTTP 403
+   * (`PermissionDeniedError`) above **25 km**; this limit is not in the spec.
+   */
   readonly radius?: number;
 }
 
