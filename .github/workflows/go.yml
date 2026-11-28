@@ -1,0 +1,46 @@
+name: Go
+
+on:
+  push:
+    branches: [main]
+    paths: ["go/**", "conformance/**", "docs/api/**", ".github/workflows/go.yml"]
+  pull_request:
+    paths: ["go/**", "conformance/**", "docs/api/**", ".github/workflows/go.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: go-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: go
+
+jobs:
+  test:
+    name: Format, vet, test (Go ${{ matrix.go }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go: [oldstable, stable]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          # Standard library only: there is no go.sum to key a cache on.
+          cache: false
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - run: go vet ./...
+      # Unit and conformance tests only; live tests need a key and skip in CI.
+      - run: go test -race ./...
