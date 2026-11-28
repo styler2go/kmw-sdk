@@ -77,13 +77,22 @@ describe.skipIf(!enabled)("live API", () => {
   });
 
   it("weatherSymbol() without an API key (documents whether auth is needed)", async () => {
-    const anonymous = new Kachelmann({ apiKey: "" });
+    // An empty apiKey falls back to KACHELMANN_API_KEY, so hide it while the
+    // client is created.
+    const saved = process.env.KACHELMANN_API_KEY;
+    delete process.env.KACHELMANN_API_KEY;
+    let anonymous: Kachelmann;
+    try {
+      anonymous = new Kachelmann();
+    } finally {
+      if (saved !== undefined) process.env.KACHELMANN_API_KEY = saved;
+    }
     const outcome = await anonymous.tools.weatherSymbol("sunshine").then(
       () => "works without a key",
       (error: unknown) => (error instanceof Error ? error.name : String(error)),
     );
     console.info(`weatherSymbol without key: ${outcome}`);
-    expect(outcome).toBeTypeOf("string");
+    expect(outcome).toBe("works without a key");
   });
 
   it("climate (experimental): reports whether customer keys are accepted", async () => {
