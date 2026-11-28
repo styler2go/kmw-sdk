@@ -15,8 +15,7 @@ final class Env
         private readonly string|false $getenv,
         private readonly mixed $env,
         private readonly mixed $server,
-    ) {
-    }
+    ) {}
 
     public static function unset(string $name): self
     {

@@ -126,8 +126,7 @@ final class ConformanceTest extends TestCase
                 retries: self::int($options['retries'] ?? 0),
                 minDelay: self::num($options['minDelay'] ?? 500) / 1000,
                 maxDelay: self::num($options['maxDelay'] ?? 10_000) / 1000,
-                sleep: static function (float $seconds): void {
-                },
+                sleep: static function (float $seconds): void {},
             );
         }
         // The cases deliberately pass invalid options (e.g. units "kelvin"), so
