@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { PERMISSION_DENIED_HINT } from "../src/errors.js";
 import { buildQuery } from "../src/http.js";
 import {
   ApiError,
@@ -82,6 +83,23 @@ describe("error mapping", () => {
     expect(apiError.problem?.detail).toBe("Something is off");
     expect(apiError.message).toContain("Problem: Something is off");
     expect(apiError.message).not.toContain(TEST_KEY);
+  });
+
+  it("mentions API locations in the message of a 403", async () => {
+    const { client } = createClient([
+      json(
+        { title: "AccessDenied", detail: "You do not have enough rights to access this ressource" },
+        { status: 403 },
+      ),
+    ]);
+    const error = await client.forecast.threeDay(LOCATION).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(PermissionDeniedError);
+    const { message, problem } = error as PermissionDeniedError;
+    expect(message).toContain("(AccessDenied: You do not have enough rights");
+    expect(message).toContain("Manage API locations");
+    expect(message).toContain("radius above 25 km");
+    expect(message.endsWith(PERMISSION_DENIED_HINT)).toBe(true);
+    expect(problem?.detail).toBe("You do not have enough rights to access this ressource");
   });
 
   it("exposes retryAfter on RateLimitError", async () => {

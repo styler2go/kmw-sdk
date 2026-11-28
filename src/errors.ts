@@ -45,11 +45,15 @@ export class ApiError extends KachelmannError {
   /** Rate-limit headers of the failed response, if present. */
   readonly rateLimit: RateLimitInfo | undefined;
 
-  constructor(init: ApiErrorInit) {
+  /**
+   * @param init - Status, request and response body.
+   * @param hint - Extra explanation appended to the message.
+   */
+  constructor(init: ApiErrorInit, hint?: string) {
     const problem = isProblem(init.body) ? init.body : undefined;
     const reason = [problem?.title, problem?.detail].filter(Boolean).join(": ");
     super(
-      `${init.method} ${init.url} failed with HTTP ${init.status}${reason ? ` (${reason})` : ""}`,
+      `${init.method} ${init.url} failed with HTTP ${init.status}${reason ? ` (${reason})` : ""}${hint ? `. ${hint}` : ""}`,
     );
     this.status = init.status;
     this.method = init.method;
@@ -71,13 +75,24 @@ export class AuthenticationError extends ApiError {
 }
 
 /**
+ * Appended to the message of every {@link PermissionDeniedError}.
+ * @internal
+ */
+export const PERMISSION_DENIED_HINT =
+  'Your API key does not cover this request. Keys of some plans (e.g. Hobby, Smart-Home) only work for the API locations set under "Manage API locations" at https://accounts.meteologix.com/subscriptions. Other causes: an endpoint or station outside your plan, or a station search radius above 25 km.';
+
+/**
  * HTTP 403: your subscription does not cover this resource. Typical causes:
  * a location or station outside the API locations set in the account portal
  * (Hobby plans allow two), an endpoint your plan lacks, or a station search
- * radius above 25 km. `message` and `problem` contain the API's explanation.
+ * radius above 25 km. `problem` contains the API's explanation; `message`
+ * contains it too, followed by a hint about these causes.
  */
 export class PermissionDeniedError extends ApiError {
   override name = "PermissionDeniedError";
+  constructor(init: ApiErrorInit) {
+    super(init, PERMISSION_DENIED_HINT);
+  }
 }
 
 /** HTTP 404: the resource does not exist (e.g. an unknown weather symbol). */

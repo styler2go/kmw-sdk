@@ -48,7 +48,7 @@ Depending on the subscription, a key works worldwide or only for the **API locat
 [subscription list](https://accounts.meteologix.com/subscriptions) before the first request.
 The API has no endpoint to read these locations, so the client cannot check a location before sending a request.
 A request outside your locations, or for a station your plan does not cover, fails with a `PermissionDeniedError` (HTTP 403).
-Its `message` and `problem` contain the API's explanation:
+`problem` contains the API's explanation; `message` contains it too, followed by a hint to check the API locations:
 
 ```ts
 import { PermissionDeniedError } from "@kmw/sdk";
