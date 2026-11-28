@@ -1,4 +1,4 @@
-export { Kachelmann, type KachelmannOptions } from "./client.js";
+export { type ExperimentalApi, Kachelmann, type KachelmannOptions } from "./client.js";
 export {
   ApiError,
   type ApiErrorInit,

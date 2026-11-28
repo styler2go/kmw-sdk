@@ -187,21 +187,23 @@ The client also offers two modules for endpoints that the kachelmannwetter.com w
 **They are not part of the documented v02 API.** They may change or disappear without notice,
 are marked `@experimental` and are not covered by semver.
 
-### `client.climate`
+### `client.experimental.climate`
+
+This module lives under `client.experimental` because it does not work with regular API keys yet.
 
 Climate stations, warming stripes, heatmaps and daily comparisons as shown on the website's climate time-series page.
 Requests send **your own API key**. In a live test (November 2026) the API **rejected a customer key with HTTP 403** (`PermissionDeniedError`), so this module currently only works with keys the API accepts for these endpoints.
 
 ```ts
-const [hit] = await client.climate.search("Potsdam");
+const [hit] = await client.experimental.climate.search("Potsdam");
 if (!hit) throw new Error("No climate station found");
-const stripes = await client.climate.stripes(hit.name, { param: "tlmean", type: "difference", reference: "1961-1990" });
+const stripes = await client.experimental.climate.stripes(hit.name, { param: "tlmean", type: "difference", reference: "1961-1990" });
 // stripes.matrix: [year, categoryIndex, value][]   (tlmean °C, rrsum mm, shsum h)
 
-await client.climate.stations("DE");
-await client.climate.station(hit.name); // details, capabilities, records
-await client.climate.heatmap(hit.name, { param: "rrsum", by: "byMonth", year: 2024 });
-await client.climate.spaghetti(hit.name, { param: "tlmean", comparedYears: [2024, 2003] }); // at most 5 years
+await client.experimental.climate.stations("DE");
+await client.experimental.climate.station(hit.name); // details, capabilities, records
+await client.experimental.climate.heatmap(hit.name, { param: "rrsum", by: "byMonth", year: 2024 });
+await client.experimental.climate.spaghetti(hit.name, { param: "tlmean", comparedYears: [2024, 2003] }); // at most 5 years
 ```
 
 Responses are passed through mostly unchanged, including snake_case fields.

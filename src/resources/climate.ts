@@ -66,7 +66,7 @@ export interface ClimateSpaghettiOptions extends ClimateChartOptions {
 
 /**
  * **Experimental.** Climate time series (warming stripes, heatmaps, daily
- * curves) of long-term stations. Access via `client.climate`.
+ * curves) of long-term stations. Access via `client.experimental.climate`.
  *
  * These endpoints are **not part of the documented v02 API**: they power the
  * climate pages of kachelmannwetter.com and may change or disappear at any

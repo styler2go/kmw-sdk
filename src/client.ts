@@ -20,6 +20,21 @@ import type { Coordinates, UnitSystem } from "./types/common.js";
 import type { CurrentValue, CurrentWeather, CurrentWeatherData } from "./types/current.js";
 import type { RawCurrentWeather } from "./types/raw.js";
 
+/**
+ * Experimental modules, accessed via `client.experimental`. They use
+ * undocumented endpoints, are not covered by semver and may be removed.
+ * @experimental
+ */
+export interface ExperimentalApi {
+  /**
+   * Climate time series of long-term stations (warming stripes, heatmaps,
+   * daily curves). In a live test (November 2026) a regular customer key was
+   * rejected with HTTP 403.
+   * @experimental
+   */
+  readonly climate: ClimateResource;
+}
+
 /** Options of `new Kachelmann()`. */
 export interface KachelmannOptions<U extends UnitSystem = "metric"> {
   /**
@@ -88,10 +103,11 @@ export class Kachelmann<U extends UnitSystem = "metric"> {
   /** Astronomy data and weather symbols. */
   readonly tools: ToolsResource;
   /**
-   * **Experimental**, undocumented: climate time series of long-term stations.
+   * Endpoints that are known not to work with regular API keys yet. Not
+   * covered by semver. See {@link ExperimentalApi}.
    * @experimental
    */
-  readonly climate: ClimateResource;
+  readonly experimental: ExperimentalApi;
   /**
    * **Experimental**, undocumented: community weather photos (read-only, no key needed).
    * @experimental
@@ -122,7 +138,7 @@ export class Kachelmann<U extends UnitSystem = "metric"> {
     this.forecast = new ForecastResource(this.#http, units);
     this.stations = new StationsResource(this.#http);
     this.tools = new ToolsResource(this.#http);
-    this.climate = new ClimateResource(this.#http);
+    this.experimental = Object.freeze({ climate: new ClimateResource(this.#http) });
     this.photos = new PhotosResource(this.#http);
   }
 

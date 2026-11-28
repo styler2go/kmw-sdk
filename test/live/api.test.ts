@@ -87,7 +87,7 @@ describe.skipIf(!enabled)("live API", () => {
   });
 
   it("climate (experimental): reports whether customer keys are accepted", async () => {
-    const outcome = await client.climate.search("Berlin").then(
+    const outcome = await client.experimental.climate.search("Berlin").then(
       (results) => `accepted (${results.length} results)`,
       (error: unknown) => {
         if (error instanceof AuthenticationError || error instanceof PermissionDeniedError) {

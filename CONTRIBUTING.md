@@ -45,7 +45,7 @@ KACHELMANN_API_KEY=your-key npm run test:live
 
 They run against the real API (about 15 requests; mind your plan's daily limit) and are skipped unless both
 `KACHELMANN_LIVE_TEST=1` (set by the script) and `KACHELMANN_API_KEY` are present. They also print whether
-`weatherSymbol` needs a key and whether the experimental climate endpoints accept customer keys. CI never runs them.
+`weatherSymbol` still works without a key and whether `client.experimental.climate` accepts your key. CI never runs them.
 
 ## Checking the normalizers against real responses
 
