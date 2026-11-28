@@ -1,16 +1,21 @@
-# Opens a "Version Packages" PR from pending changesets; merging it publishes
+# TypeScript package (typescript/). Opens a "Version Packages" PR from pending changesets; merging it publishes
 # to npm via trusted publishing (OIDC) with provenance. No npm token needed.
 # One-time setup: see CONTRIBUTING.md, section "Releases".
-name: Release
+name: Release (npm)
 
 on:
   push:
     branches: [main]
+    paths: ["typescript/**"]
 
 permissions:
   contents: read
 
 concurrency: release-${{ github.ref }}
+
+defaults:
+  run:
+    working-directory: typescript
 
 jobs:
   release:
@@ -29,6 +34,7 @@ jobs:
           # Node 24 ships npm 11, which supports trusted publishing.
           node-version: 24
           cache: npm
+          cache-dependency-path: typescript/package-lock.json
           registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm run typecheck
@@ -37,6 +43,7 @@ jobs:
       - name: Version PR or publish
         uses: changesets/action@v1
         with:
+          cwd: typescript
           version: npm run version-packages
           publish: npm run release
           title: "chore: version packages"

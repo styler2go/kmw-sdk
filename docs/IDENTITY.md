@@ -16,13 +16,13 @@ replace them in every file listed under "Used in".
 
 ## Used in
 
-- `package.json`: `name`, `author`, `homepage`, `bugs`, `repository`
-- `LICENSE`: copyright line
-- `README.md`: title, install command, badges, import examples
+- `typescript/package.json`: `name`, `author`, `homepage`, `bugs`, `repository`
+- `LICENSE`, `typescript/LICENSE`: copyright line
+- `README.md`, `typescript/README.md`: title, install command, badges, import examples
 - `CONTRIBUTING.md`, `SECURITY.md`: repository links
-- `.changeset/config.json`: `changelog` repo (`styler2go/kmw-sdk`)
+- `typescript/.changeset/config.json`: `changelog` repo (`styler2go/kmw-sdk`)
 - `.github/workflows/release.yml`: `if: github.repository == 'styler2go/kmw-sdk'`
-- `CHANGELOG.md`, `.changeset/initial-release.md`: package name
+- `typescript/CHANGELOG.md`, `typescript/.changeset/initial-release.md`: package name
 
 The package name is not used at runtime, so `src/` needs no change.
 

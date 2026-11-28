@@ -3,7 +3,13 @@
 Thanks for helping! Issues and pull requests are welcome at
 <https://github.com/styler2go/kmw-sdk>.
 
-## Setup
+The repository holds one SDK per language (`typescript/`, …) plus shared files:
+the OpenAPI spec in `docs/api/_doc.json` and the synthetic fixtures and test cases in `conformance/`.
+A behaviour change belongs in every SDK and in `conformance/`.
+
+## TypeScript
+
+Run these in `typescript/`:
 
 ```sh
 npm ci
@@ -20,26 +26,28 @@ The published package supports Node.js 20+. Development needs Node.js 22.18+ bec
 ## Ground rules
 
 - **Never commit an API key**, not in code, tests, fixtures, logs or issue reports. Tests use the dummy key `test-key-not-real`.
-- **Fixtures are synthetic.** Use made-up stations ("Example Station Alpha"), people and places, coordinates at sea (`12.5, -30.25`) and dates in 2030. Do not commit real API responses.
+- **Fixtures are synthetic** and live in `conformance/fixtures/`, shared by all SDKs. Use made-up stations ("Example Station Alpha"), people and places, coordinates at sea (`12.5, -30.25`) and dates in 2030. Do not commit real API responses.
 - The OpenAPI spec in `docs/api/_doc.json` is the source of truth for paths, parameters, fields and units. Name the unit of every numeric field in its JSDoc.
 - Code and docs are in English.
-- Add a changeset (`npm run changeset`) for every user-facing change.
+- TypeScript: add a changeset (`npm run changeset` in `typescript/`) for every user-facing change.
 
 ## Keeping up with the API spec
 
 ```sh
+cd typescript
 npm run spec:update   # downloads https://api.kachelmannwetter.com/v02/_doc.json, regenerates src/generated/openapi.ts
 npm run typecheck
 ```
 
-`spec:update` prints added and removed paths and schemas. `test/types/spec-drift.ts` compares the keys of every
+`spec:update` prints added and removed paths and schemas. `typescript/test/types/spec-drift.ts` compares the keys of every
 public response type with the generated schema, in both directions. A changed schema therefore fails
-`npm run typecheck` with a message that names the differing keys. Update the types in `src/types/` (and their
+`npm run typecheck` with a message that names the differing keys. Update the types in `typescript/src/types/` (and their
 JSDoc units) until it passes.
 
 ## Live tests (opt-in)
 
 ```sh
+cd typescript
 KACHELMANN_API_KEY=your-key npm run test:live
 ```
 
@@ -50,22 +58,25 @@ They run against the real API (about 15 requests; mind your plan's daily limit) 
 ## Checking the normalizers against real responses
 
 ```sh
+cd typescript
 KACHELMANN_API_KEY=your-key npm run capture-fixtures
 npm test
 ```
 
-`capture-fixtures` stores responses of the documented endpoints in `test/fixtures/captured/`. That directory is
+`capture-fixtures` stores responses of the documented endpoints in `conformance/fixtures/captured/`. That directory is
 git-ignored. Before writing, the script replaces coordinates with synthetic ones and station names with placeholders.
-It aborts if the key appears in a response. `test/captured.test.ts` then runs the normalizers over these files.
+It aborts if the key appears in a response. `typescript/test/captured.test.ts` then runs the normalizers over these files.
 Optional variables: `KACHELMANN_CAPTURE_LAT`, `KACHELMANN_CAPTURE_LON`, `KACHELMANN_CAPTURE_STATION`.
 Check the files before sharing anything from them. Climate and photo responses are never captured because they contain personal data.
 
 ## Releases
 
+### npm (TypeScript)
+
 Releases use [Changesets](https://github.com/changesets/changesets) and npm trusted publishing:
 
 1. PRs add changesets (`npm run changeset`).
-2. On `main`, the release workflow opens a "Version Packages" PR that bumps the version and updates `CHANGELOG.md`.
+2. On `main`, the release workflow opens a "Version Packages" PR that bumps the version and updates `typescript/CHANGELOG.md`.
 3. Merging that PR publishes to npm from GitHub Actions with provenance. No npm token is stored.
 
 One-time setup by the maintainer:

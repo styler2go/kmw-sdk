@@ -15,7 +15,9 @@ Never include a real API key in a report. If you exposed a key, revoke it in the
 
 ## How the client handles your key
 
-- The key is sent only in the `X-API-Key` header over HTTPS, never in URLs, error messages or logs.
+These points hold for every SDK in this repository.
+
+- The key is sent only in the `X-API-Key` header over HTTPS (enterprise credentials: `Authorization`), never in URLs, error messages or logs.
 - Custom `headers` cannot set or override `X-API-Key` or `Authorization`.
 - The experimental photo endpoints never receive the key.
-- The client has no runtime dependencies. Releases are published from GitHub Actions with npm provenance.
+- The clients have no runtime dependencies. npm releases are published from GitHub Actions with provenance.

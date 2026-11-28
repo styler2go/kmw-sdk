@@ -10,7 +10,7 @@
  * Responses are redacted before they are written: coordinates are replaced
  * with synthetic ones, station names with placeholders, and the script aborts
  * if the API key appears anywhere in a response. Files are written to
- * test/fixtures/captured/, which is git-ignored. Never commit them; check them
+ * conformance/fixtures/captured/, which is git-ignored. Never commit them; check them
  * before sharing. The experimental climate and photo endpoints are not
  * captured (they contain personal data).
  *
@@ -34,7 +34,7 @@ if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
   process.exit(1);
 }
 
-const outDir = new URL("../test/fixtures/captured/", import.meta.url);
+const outDir = new URL("../../conformance/fixtures/captured/", import.meta.url);
 
 async function get(path: string, accept = "application/json"): Promise<unknown> {
   const response = await fetch(`${BASE_URL}${path}`, {
@@ -128,4 +128,4 @@ for (const [name, path, accept] of requests) {
     console.warn(`skipped ${name}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
-console.log("Done. Files are in test/fixtures/captured/ (git-ignored). Run `npm test`.");
+console.log("Done. Files are in conformance/fixtures/captured/ (git-ignored). Run `npm test`.");

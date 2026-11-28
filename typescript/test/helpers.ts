@@ -52,9 +52,9 @@ export function createClient<U extends "metric" | "imperial" = "metric">(
   return { client, requests };
 }
 
-/** Loads a synthetic fixture from `test/fixtures`. */
+/** Loads a synthetic fixture from `conformance/fixtures` (shared by all SDKs). */
 export async function fixture(name: string): Promise<unknown> {
   const { readFile } = await import("node:fs/promises");
-  const text = await readFile(new URL(`./fixtures/${name}.json`, import.meta.url), "utf8");
+  const text = await readFile(new URL(`../../conformance/fixtures/${name}.json`, import.meta.url), "utf8");
   return JSON.parse(text) as unknown;
 }

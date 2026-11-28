@@ -12,13 +12,14 @@
     "sdk",
     "typescript"
   ],
-  "homepage": "https://github.com/styler2go/kmw-sdk#readme",
+  "homepage": "https://github.com/styler2go/kmw-sdk/tree/main/typescript#readme",
   "bugs": {
     "url": "https://github.com/styler2go/kmw-sdk/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/styler2go/kmw-sdk.git"
+    "url": "git+https://github.com/styler2go/kmw-sdk.git",
+    "directory": "typescript"
   },
   "license": "MIT",
   "author": "styler2go",
@@ -59,7 +60,7 @@
     "capture-fixtures": "node scripts/capture-fixtures.ts",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "generate": "npx -y -p typescript@5.9.3 -p openapi-typescript@7.13.0 openapi-typescript docs/api/_doc.json -o src/generated/openapi.ts",
+    "generate": "npx -y -p typescript@5.9.3 -p openapi-typescript@7.13.0 openapi-typescript ../docs/api/_doc.json -o src/generated/openapi.ts",
     "spec:update": "node scripts/spec-update.ts && npm run generate",
     "check:package": "publint && attw --pack .",
     "changeset": "changeset",

@@ -1,16 +1,22 @@
-name: CI
+name: TypeScript
 
 on:
   push:
     branches: [main]
+    paths: ["typescript/**", "conformance/**", "docs/api/**", ".github/workflows/typescript.yml"]
   pull_request:
+    paths: ["typescript/**", "conformance/**", "docs/api/**", ".github/workflows/typescript.yml"]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: typescript-${{ github.ref }}
   cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: typescript
 
 jobs:
   check:
@@ -23,6 +29,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: typescript/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
@@ -33,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: dist
-          path: dist
+          path: typescript/dist
           retention-days: 1
 
   runtime:
@@ -54,5 +61,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: dist
-          path: dist
+          path: typescript/dist
       - run: npm run test:smoke

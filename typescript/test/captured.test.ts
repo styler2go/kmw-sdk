@@ -1,7 +1,7 @@
 /**
  * Runs the normalizers over real responses captured with
  * `npm run capture-fixtures` (see CONTRIBUTING.md). Captures live in
- * `test/fixtures/captured/`, which is git-ignored: they are never committed.
+ * `conformance/fixtures/captured/`, which is git-ignored: they are never committed.
  * Without captures, every case is skipped.
  */
 import { existsSync, readFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import type { Kachelmann } from "../src/index.js";
 import { createClient, LOCATION } from "./helpers.js";
 
-const dir = new URL("./fixtures/captured/", import.meta.url);
+const dir = new URL("../../conformance/fixtures/captured/", import.meta.url);
 
 const cases: Record<string, (client: Kachelmann) => Promise<unknown>> = {
   current: (c) => c.current(LOCATION),

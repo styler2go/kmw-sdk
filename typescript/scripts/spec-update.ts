@@ -1,5 +1,5 @@
 /**
- * Downloads the live OpenAPI spec into docs/api/_doc.json and reports what
+ * Downloads the live OpenAPI spec into docs/api/_doc.json (repository root) and reports what
  * changed. `npm run spec:update` then regenerates src/generated/openapi.ts;
  * run `npm run typecheck` afterwards: test/types/spec-drift.ts fails where the
  * public types no longer match the spec.
@@ -9,7 +9,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const SPEC_URL = "https://api.kachelmannwetter.com/v02/_doc.json";
-const target = new URL("../docs/api/_doc.json", import.meta.url);
+const target = new URL("../../docs/api/_doc.json", import.meta.url);
 
 interface Spec {
   openapi?: unknown;
