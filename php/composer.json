@@ -1,0 +1,75 @@
+{
+    "name": "kmw/sdk",
+    "description": "Typed, dependency-free PHP client for the Kachelmannwetter / Meteologix weather API (v02): forecasts, current weather, station observations, astronomy and weather symbols.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "kachelmannwetter",
+        "kachelmann",
+        "meteologix",
+        "weather",
+        "forecast",
+        "weather-api",
+        "api-client",
+        "sdk"
+    ],
+    "homepage": "https://github.com/styler2go/kmw-sdk/tree/main/php",
+    "support": {
+        "issues": "https://github.com/styler2go/kmw-sdk/issues",
+        "source": "https://github.com/styler2go/kmw-sdk/tree/main/php",
+        "docs": "https://github.com/styler2go/kmw-sdk/blob/main/php/README.md",
+        "security": "https://github.com/styler2go/kmw-sdk/blob/main/SECURITY.md"
+    },
+    "authors": [
+        {
+            "name": "styler2go"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "suggest": {
+        "psr/http-client": "To send requests through any PSR-18 HTTP client (Kmw\\Sdk\\Http\\Psr18Transport)",
+        "psr/http-factory": "Required by Kmw\\Sdk\\Http\\Psr18Transport (PSR-17 request factory)",
+        "psr/http-message": "Required by Kmw\\Sdk\\Http\\Psr18Transport (PSR-7 messages)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kmw\\Sdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kmw\\Sdk\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:live": "phpunit --testsuite live",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "cs": "php-cs-fixer check --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "lint": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l"
+    },
+    "scripts-descriptions": {
+        "test": "Run the unit and conformance tests (no network, no API key)",
+        "test:live": "Run the opt-in live tests (needs KACHELMANN_LIVE_TEST=1 and KACHELMANN_API_KEY)",
+        "analyse": "Run PHPStan at level max",
+        "cs": "Check the code style (PER-CS)",
+        "cs:fix": "Fix the code style (PER-CS)",
+        "lint": "Run php -l on every PHP file"
+    }
+}
