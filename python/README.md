@@ -30,19 +30,18 @@ The distribution is called `kmw-sdk`; the import name is `kmw`.
 ```python
 import kmw
 
-# Reads KACHELMANN_API_KEY from the environment if api_key is omitted.
-client = kmw.Kachelmann()
-berlin = {"lat": 52.52, "lon": 13.41}
+client = kmw.Kachelmann()  # reads KACHELMANN_API_KEY
 
-current = client.current(berlin)
-temp = current["data"].get("temp")
-if temp is not None:
-    print(f"now: {temp['value']} °C")
+# Pass the location with each call, as a (lat, lon) tuple ...
+forecast = client.forecast.three_day((52.52, 13.41))
 
-forecast = client.forecast.three_day(berlin)
-for day in forecast["data"]:
-    print(f"{day['dateTime']}: {day.get('tempMin')}–{day.get('tempMax')} °C")
+# ... or bind it once and leave it out of every call.
+berlin = client.location((52.52, 13.41))
+current = berlin.current()
+forecast = berlin.forecast.three_day()
 ```
+
+A location can also be a mapping such as `{"lat": 52.52, "lon": 13.41}`; see [Endpoints](#endpoints).
 
 Get an API key in the [Meteologix account portal](https://accounts.meteologix.com/subscriptions)
 under "Manage API Keys". The Hobby plan allows two locations, 120 requests per minute and 700 per day.
@@ -59,10 +58,10 @@ import kmw
 
 async def main() -> None:
     async with kmw.AsyncKachelmann() as client:
-        berlin = {"lat": 52.52, "lon": 13.41}
+        berlin = client.location((52.52, 13.41))
         current, days = await asyncio.gather(
-            client.current(berlin),
-            client.forecast.three_day(berlin),
+            berlin.current(),
+            berlin.forecast.three_day(),
         )
         print(current["data"]["temp"]["value"], days["data"][0]["tempMax"])
 
@@ -167,7 +166,7 @@ if stations:
 without the location argument, and sends exactly the same requests:
 
 ```python
-berlin = client.location({"lat": 52.52, "lon": 13.41})
+berlin = client.location((52.52, 13.41))  # (lat, lon)
 
 current = berlin.current()
 days = berlin.forecast.three_day(units="imperial")

@@ -80,16 +80,14 @@ Keep it out of your source code.
     ```python
     import kmw
 
-    # Reads KACHELMANN_API_KEY from the environment if api_key is omitted.
-    client = kmw.Kachelmann()
-    berlin = {"lat": 52.52, "lon": 13.41}
+    client = kmw.Kachelmann()  # reads KACHELMANN_API_KEY
 
-    current = client.current(berlin)
+    current = client.current((52.52, 13.41))  # (lat, lon)
     temp = current["data"].get("temp")
     if temp is not None:
         print(f"now: {temp['value']} °C")
 
-    forecast = client.forecast.three_day(berlin)
+    forecast = client.forecast.three_day((52.52, 13.41))
     for day in forecast["data"]:
         print(f"{day['dateTime']}: {day.get('tempMin')}–{day.get('tempMax')} °C")
     ```
@@ -106,10 +104,10 @@ Keep it out of your source code.
 
     async def main() -> None:
         async with kmw.AsyncKachelmann() as client:
-            berlin = {"lat": 52.52, "lon": 13.41}
+            berlin = client.location((52.52, 13.41))
             current, days = await asyncio.gather(
-                client.current(berlin),
-                client.forecast.three_day(berlin),
+                berlin.current(),
+                berlin.forecast.three_day(),
             )
             print(current["data"]["temp"]["value"], days["data"][0]["tempMax"])
 

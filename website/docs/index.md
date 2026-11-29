@@ -24,7 +24,13 @@ in TypeScript, Python, Go and PHP. Each SDK is written by hand for its language,
     import { Kachelmann } from "kmw-sdk";
 
     const client = new Kachelmann(); // reads KACHELMANN_API_KEY
+
+    // Pass the location with each call ...
     const forecast = await client.forecast.threeDay({ lat: 52.52, lon: 13.41 });
+
+    // ... or bind it once.
+    const berlin = client.location({ lat: 52.52, lon: 13.41 });
+    const current = await berlin.current();
     ```
 
 === "Python"
@@ -33,21 +39,39 @@ in TypeScript, Python, Go and PHP. Each SDK is written by hand for its language,
     import kmw
 
     client = kmw.Kachelmann()  # reads KACHELMANN_API_KEY
-    forecast = client.forecast.three_day({"lat": 52.52, "lon": 13.41})
+
+    # Pass the location with each call, as a (lat, lon) tuple ...
+    forecast = client.forecast.three_day((52.52, 13.41))
+
+    # ... or bind it once.
+    berlin = client.location((52.52, 13.41))
+    current = berlin.current()
     ```
 
 === "Go"
 
     ```go
     client, err := kmw.NewClient() // reads KACHELMANN_API_KEY
+
+    // Pass the location with each call ...
     forecast, err := client.Forecast.ThreeDay(ctx, kmw.Location{Lat: 52.52, Lon: 13.41}, nil)
+
+    // ... or bind it once.
+    berlin, err := client.Location(kmw.Location{Lat: 52.52, Lon: 13.41})
+    current, err := berlin.Current(ctx, nil)
     ```
 
 === "PHP"
 
     ```php
     $client = new Kmw\Sdk\Kachelmann(); // reads KACHELMANN_API_KEY
+
+    // Pass the location with each call ...
     $forecast = $client->forecast->threeDay(['lat' => 52.52, 'lon' => 13.41]);
+
+    // ... or bind it once.
+    $berlin = $client->location(['lat' => 52.52, 'lon' => 13.41]);
+    $current = $berlin->current();
     ```
 
 [Get started](getting-started.md){ .md-button .md-button--primary }

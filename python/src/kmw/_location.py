@@ -200,7 +200,7 @@ class LocationClient:
     Created by :meth:`kmw.Kachelmann.location`; the methods mirror the client's
     methods without the location argument and send the same requests::
 
-        berlin = client.location({"lat": 52.52, "lon": 13.41})
+        berlin = client.location((52.52, 13.41))
         current = berlin.current()
         forecast = berlin.forecast.three_day()
     """

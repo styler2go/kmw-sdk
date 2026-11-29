@@ -93,7 +93,7 @@ class Kachelmann:
         from kmw import Kachelmann
 
         client = Kachelmann(api_key="...")
-        forecast = client.forecast.three_day({"lat": 52.52, "lon": 13.41})
+        forecast = client.forecast.three_day((52.52, 13.41))
     """
 
     def __init__(
@@ -174,7 +174,7 @@ class Kachelmann:
         location argument. Raises :class:`~kmw.InvalidArgumentError` right away if
         the location is invalid::
 
-            berlin = client.location({"lat": 52.52, "lon": 13.41})
+            berlin = client.location((52.52, 13.41))
             berlin.current()
             berlin.forecast.standard("1h")
         """
@@ -211,7 +211,7 @@ class AsyncKachelmann:
     Example::
 
         async with AsyncKachelmann(api_key="...") as client:
-            forecast = await client.forecast.three_day({"lat": 52.52, "lon": 13.41})
+            forecast = await client.forecast.three_day((52.52, 13.41))
     """
 
     def __init__(

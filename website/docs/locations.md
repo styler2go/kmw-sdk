@@ -93,7 +93,7 @@ methods as the client, without the location argument, and sends exactly the same
 === "Python"
 
     ```python
-    berlin = client.location({"lat": 52.52, "lon": 13.41})
+    berlin = client.location((52.52, 13.41))
 
     current = berlin.current()
     days = berlin.forecast.three_day(units="imperial")

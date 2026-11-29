@@ -2,7 +2,7 @@
 
 >>> from kmw import Kachelmann
 >>> client = Kachelmann(api_key="...")  # or set KACHELMANN_API_KEY
->>> forecast = client.forecast.three_day({"lat": 52.52, "lon": 13.41})  # doctest: +SKIP
+>>> forecast = client.forecast.three_day((52.52, 13.41))  # doctest: +SKIP
 
 :class:`Kachelmann` uses the standard library only. :class:`AsyncKachelmann`
 needs httpx: ``pip install 'kmw-sdk[async]'``.
