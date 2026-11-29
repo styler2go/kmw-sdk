@@ -74,10 +74,9 @@ export interface StandardForecastEntry {
    * ratio varies a lot. Unit: mm water equivalent (metric) · inch water
    * equivalent (imperial).
    *
-   * **Unconfirmed:** the spec does not state the time window of this field
-   * (unlike `snowAmount6h`/`12h`/`24h` in the advanced package). It most likely
-   * refers to the current time step like `precCurrent`, but this has not been
-   * verified.
+   * Time window: one time step (the preceding 1, 3 or 6 hours), like
+   * `precCurrent`. The spec does not state it, but live data confirm it: the
+   * hourly values of six steps add up to `snowAmount6h`.
    */
   readonly snowAmount?: number | null;
   /** Snow depth on the ground. Unit: **m** (metric) · inch (imperial). */

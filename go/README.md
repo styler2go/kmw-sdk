@@ -189,7 +189,7 @@ m, _ := client.Forecast.Standard(ctx, berlin, kmw.Forecast1h, &kmw.UnitOptions{U
 | Global radiation (forecast) | Wh/m² | Wh/m² |
 | Sunshine (`SunHours`) | h | h |
 
-¹ The spec does not state the unit of `snowAmount` explicitly. Water equivalent is the most plausible reading; treat it as unconfirmed.
+¹ The spec gives `kg/m²`, which is the water equivalent and not snow depth. 1 mm of water equivalent is very roughly 1 cm of fresh snow, but the ratio varies a lot. `snowAmount` covers one forecast time step, i.e. the preceding 1, 3 or 6 hours. `snowAmount6h`/`12h`/`24h` cover their named windows. The spec does not state the window of `snowAmount`. Live data from November 2026 confirm it: six hourly values add up to `snowAmount6h`.
 
 **Station observations ignore units.** They are always metric with wind in **knots**,
 snow height in **cm**, and global radiation in kJ/m² (24 h: J/cm²).
@@ -331,11 +331,11 @@ Liking, uploading and view counting need a user account and are not supported.
 
 ## Known limitations
 
-- The unit and time window of `snowAmount` are not documented (see [Units](#units)).
+- The spec does not state the time window of `snowAmount`. The SDK documents the observed behaviour, one time step (see [Units](#units)).
 - `Tools.WeatherSymbol` works without an API key (checked live in November 2026), so `WeatherSymbolURL()` can be used in `<img src>`.
-- The station search allows a `Radius` of at most 25 km (HTTP 403 above). The spec does not mention this limit.
+- The station search allows a `Radius` of at most 25 km (HTTP 403 above). The spec does not mention this limit. The SDK does not block larger values because the limit may depend on the plan. Compare against `kmw.StationSearchMaxRadius` yourself.
 - The 3-day forecast also returns `precProb`, `precProb1mm` and `precProb10mm` (in %), which the spec does not document. They are typed as optional.
-- Which forecast `Model` values your plan may request is not documented. Unknown model names are passed through.
+- Which forecast `Model` values your plan may request is not documented. Unknown model names are passed through. `Model` is only a parameter of `Forecast.ThreeDay`; `Forecast.Standard` and `Forecast.Advanced` have no model choice.
 - Real responses can differ from the spec; please [open an issue](https://github.com/styler2go/kmw-sdk/issues) if they do.
 
 ## Development

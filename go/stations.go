@@ -321,11 +321,17 @@ type StationObservationAggregates struct {
 	Data []StationObservationAggregate `json:"data"`
 }
 
+// StationSearchMaxRadius is the largest search radius (km) the API accepted
+// in tests. Larger radii are answered with a [PermissionDeniedError]. The spec
+// does not state this limit and it may depend on the plan, so the SDK does not
+// enforce it; compare against it to avoid the 403.
+const StationSearchMaxRadius = 25
+
 // StationSearchOptions are the options of [StationsService.Search].
 type StationSearchOptions struct {
 	// Radius is the search radius. Unit: km. Zero uses the API default.
-	// Radii above 25 km are rejected with a [PermissionDeniedError] on
-	// common plans.
+	// Radii above [StationSearchMaxRadius] (25 km) are rejected with a
+	// [PermissionDeniedError] on common plans.
 	Radius float64
 }
 

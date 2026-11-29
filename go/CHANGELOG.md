@@ -4,6 +4,16 @@ All notable changes to the Go module `github.com/styler2go/kmw-sdk/go` are recor
 Releases are tagged `go/vX.Y.Z` in the monorepo. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `StationSearchMaxRadius`: the station search radius limit of 25 km that the API enforces with HTTP 403. Not enforced by the SDK.
+
+### Changed
+
+- Docs: `snowAmount` covers one forecast time step (confirmed with live data); `model` exists only on the three-day forecast.
+
 ## 0.1.0 - 2026-11-29
 
 ### Added

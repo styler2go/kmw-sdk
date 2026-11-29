@@ -24,6 +24,14 @@ use Kmw\Sdk\Shapes;
  */
 final class StationsResource
 {
+    /**
+     * Largest search radius (km) the API accepted in tests. Larger radii are
+     * answered with HTTP 403 (PermissionDeniedException). The spec does not
+     * state this limit and it may depend on the plan, so the SDK does not
+     * enforce it; compare against this constant to avoid the 403.
+     */
+    public const MAX_RADIUS = 25;
+
     private const TIME_STEPS = ['10min', '1h', '1d'];
 
     /**
@@ -35,7 +43,7 @@ final class StationsResource
      * Stations near a location, nearest first.
      *
      * @param Location|array{lat: int|float, lon?: int|float, lng?: int|float} $location
-     * @param int|float|null $radius Search radius in km (the API allows at most 25)
+     * @param int|float|null $radius Search radius in km (the API allows at most self::MAX_RADIUS = 25)
      * @param float|null $timeout Per-attempt timeout in seconds
      *
      * @return list<StationInformation>

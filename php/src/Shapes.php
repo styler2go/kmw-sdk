@@ -45,7 +45,7 @@ namespace Kmw\Sdk;
  *     sunHours?: Num|null,         // h in the preceding time step
  *     precCurrent?: Num|null,      // mm | inch in the current time step
  *     prec6h?: Num|null,           // mm | inch
- *     snowAmount?: Num|null,       // mm | inch water equivalent, not snow depth
+ *     snowAmount?: Num|null,       // mm | inch water equivalent per time step, not snow depth
  *     snowHeight?: Num|null,       // m | inch
  *     ...<string, mixed>
  * }

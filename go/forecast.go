@@ -79,9 +79,10 @@ type StandardForecastEntry struct {
 	// inch.
 	Prec6h *float64 `json:"prec6h,omitempty"`
 	// SnowAmount is the amount of snow as water equivalent (kg/m²), not a
-	// snow depth. Unit: mm water equivalent, inch water equivalent. The API
-	// does not state its time window; most likely it is the current time
-	// step, like PrecCurrent (unconfirmed).
+	// snow depth. Unit: mm water equivalent, inch water equivalent. It covers
+	// one time step (the preceding 1, 3 or 6 hours), like PrecCurrent. The
+	// spec does not state the window; live data confirm it (six hourly
+	// values add up to SnowAmount6h).
 	SnowAmount *float64 `json:"snowAmount,omitempty"`
 	// SnowHeight is the snow depth on the ground. Unit: m (metric), inch
 	// (imperial).

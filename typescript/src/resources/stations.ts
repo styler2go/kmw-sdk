@@ -27,11 +27,20 @@ import type {
 
 const TIME_STEPS: readonly ObservationTimeSteps[] = ["10min", "1h", "1d"];
 
+/**
+ * Largest `radius` (km) of `stations.search()` that the API accepted in tests.
+ * Larger radii are answered with HTTP 403 (`PermissionDeniedError`). The spec
+ * does not state this limit and it may depend on the plan, so the SDK does not
+ * enforce it; compare against this constant to avoid the 403.
+ */
+export const STATION_SEARCH_MAX_RADIUS_KM = 25;
+
 /** Options of `stations.search()`. */
 export interface StationSearchOptions extends CallOptions {
   /**
    * Search radius around the location. Unit: km. The API answers HTTP 403
-   * (`PermissionDeniedError`) above **25 km**; this limit is not in the spec.
+   * (`PermissionDeniedError`) above **25 km** ({@link STATION_SEARCH_MAX_RADIUS_KM});
+   * this limit is not in the spec.
    */
   readonly radius?: number;
 }

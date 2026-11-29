@@ -37,6 +37,7 @@ export type {
   StationSearchOptions,
   StationsResource,
 } from "./resources/stations.js";
+export { STATION_SEARCH_MAX_RADIUS_KM } from "./resources/stations.js";
 export type { ToolsResource } from "./resources/tools.js";
 export type * from "./types/climate.js";
 export type * from "./types/common.js";

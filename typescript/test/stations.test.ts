@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { STATION_SEARCH_MAX_RADIUS_KM } from "../src/index.js";
 import { createClient, fixture, LOCATION } from "./helpers.js";
 
 describe("stations", () => {
@@ -67,5 +68,12 @@ describe("stations", () => {
     // @ts-expect-error invalid on purpose
     await expect(client.stations.observations("900001", "3h")).rejects.toThrow(TypeError);
     expect(requests).toHaveLength(0);
+  });
+
+  it("exports the observed radius limit without enforcing it", async () => {
+    expect(STATION_SEARCH_MAX_RADIUS_KM).toBe(25);
+    const { client, requests } = createClient([await fixture("station-search")]);
+    await client.stations.search(LOCATION, { radius: STATION_SEARCH_MAX_RADIUS_KM + 5 });
+    expect(requests[0]?.url.searchParams.get("radius")).toBe("30");
   });
 });
