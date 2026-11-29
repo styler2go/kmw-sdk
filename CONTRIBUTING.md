@@ -120,7 +120,7 @@ One-time setup by the maintainer:
 
 1. Log in to npm with the account that owns `kmw-sdk` (`npm login`).
 2. Publish `0.1.0` once manually: `npm publish --access public --provenance=false` (provenance only works from GitHub Actions).
-3. On npmjs.com, open the package settings, find "Trusted publishing" and add GitHub Actions: repository `styler2go/kmw-sdk`, workflow `release.yml`, environment `npm`.
+3. On npmjs.com, open the package settings, find "Trusted publishing" and add GitHub Actions: repository `styler2go/kmw-sdk`, workflow `release.yml`, environment `npm`, and tick "Direct publishing". Without it npm only allows staged publishes and the workflow fails with `E403 OIDC permission denied for this action`.
 4. On GitHub, create the environment `npm` and allow GitHub Actions to create pull requests (Settings → Actions → General).
 5. Protect the environment `npm`: required reviewer (the maintainer) and deployment branch `main` only. Every
    publish then waits for an explicit approval in the Actions run.
