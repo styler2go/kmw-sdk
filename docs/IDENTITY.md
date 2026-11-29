@@ -6,8 +6,7 @@ replace them in every file listed under "Used in".
 
 | Key             | Value                                                  |
 | --------------- | ------------------------------------------------------ |
-| npm package     | `@kmw/sdk`                                             |
-| npm scope       | `kmw` (ownership must be verified: `npm org ls kmw`)   |
+| npm package     | `kmw-sdk` (unscoped; the scope `@kmw` belongs to someone else) |
 | Go module       | `github.com/styler2go/kmw-sdk/go` (follows the repo)   |
 | Composer package| `kmw/sdk` (Packagist vendor `kmw` must be verified)    |
 | PHP mirror repo | `styler2go/kmw-sdk-php` (read-only split of `php/`)    |
@@ -34,5 +33,5 @@ The npm package name is not used at runtime, so `typescript/src/` needs no chang
 Quick check for leftovers after a rename:
 
 ```sh
-git grep -nE "@kmw/sdk|kmw/sdk|styler2go|kmw-sdk"
+git grep -nE "kmw/sdk|styler2go|kmw-sdk"
 ```

@@ -101,7 +101,7 @@ const resolveRetry = (retry: number | RetryOptions | undefined): Required<RetryO
  *
  * @typeParam U - Default system of units, inferred from `options.units`.
  * @example
- * import { Kachelmann } from "@kmw/sdk";
+ * import { Kachelmann } from "kmw-sdk";
  *
  * const client = new Kachelmann({ apiKey: process.env.KACHELMANN_API_KEY });
  * const forecast = await client.forecast.threeDay({ lat: 50.1, lon: 8.7 });

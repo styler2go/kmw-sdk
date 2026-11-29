@@ -1,6 +1,6 @@
 {
-  "name": "@kmw/sdk",
-  "version": "0.0.0",
+  "name": "kmw-sdk",
+  "version": "0.1.0",
   "description": "Typed, zero-dependency TypeScript client for the Kachelmannwetter weather API (v02).",
   "keywords": [
     "kachelmann",

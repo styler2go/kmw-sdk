@@ -13,7 +13,7 @@ Each SDK is written by hand for its language and covers the same features:
 
 | Language | Directory | Package | Status |
 | --- | --- | --- | --- |
-| TypeScript / JavaScript | [`typescript/`](typescript) | `@kmw/sdk` (npm) | in development |
+| TypeScript / JavaScript | [`typescript/`](typescript) | `kmw-sdk` (npm) | in development |
 | Go | [`go/`](go) | `github.com/styler2go/kmw-sdk/go` (Go module) | in development |
 | PHP | [`php/`](php) | `kmw/sdk` (Composer) | in development |
 

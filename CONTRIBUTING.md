@@ -118,8 +118,8 @@ Releases use [Changesets](https://github.com/changesets/changesets) and npm trus
 
 One-time setup by the maintainer:
 
-1. Make sure the npm scope `@kmw` belongs to you: `npm org ls kmw`. If it doesn't, rename the package as described in `docs/IDENTITY.md`.
-2. Publish `0.1.0` once manually (`npm publish --access public`), or create the package on npmjs.com.
+1. Log in to npm with the account that owns `kmw-sdk` (`npm login`).
+2. Publish `0.1.0` once manually: `npm publish --access public --provenance=false` (provenance only works from GitHub Actions).
 3. On npmjs.com, open the package settings, find "Trusted publishing" and add GitHub Actions: repository `styler2go/kmw-sdk`, workflow `release.yml`, environment `npm`.
 4. On GitHub, create the environment `npm` and allow GitHub Actions to create pull requests (Settings → Actions → General).
 

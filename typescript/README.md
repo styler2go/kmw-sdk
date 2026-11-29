@@ -1,4 +1,4 @@
-# @kmw/sdk
+# kmw-sdk
 
 Typed, zero-dependency TypeScript client for the
 [Kachelmannwetter / Meteologix weather API](https://api.kachelmannwetter.com/v02/_doc.json) (v02).
@@ -16,13 +16,13 @@ Typed, zero-dependency TypeScript client for the
 ## Install
 
 ```sh
-npm install @kmw/sdk
+npm install kmw-sdk
 ```
 
 ## Quickstart
 
 ```ts
-import { Kachelmann } from "@kmw/sdk";
+import { Kachelmann } from "kmw-sdk";
 
 // Reads KACHELMANN_API_KEY from the environment if `apiKey` is omitted.
 const client = new Kachelmann({ apiKey: process.env.KACHELMANN_API_KEY });
@@ -51,7 +51,7 @@ A request outside your locations, or for a station your plan does not cover, fai
 `problem` contains the API's explanation; `message` contains it too, followed by a hint to check the API locations:
 
 ```ts
-import { PermissionDeniedError } from "@kmw/sdk";
+import { PermissionDeniedError } from "kmw-sdk";
 
 try {
   await client.forecast.threeDay({ lat: 48.14, lon: 11.58 });
@@ -99,7 +99,7 @@ A location is an object with `lat` and either `lon` or `lng`, in decimal degrees
 Objects from Leaflet, Google Maps or Mapbox (`{ lat, lng }`) and from API responses (`{ lat, lon }`) can be passed directly:
 
 ```ts
-import type { Coordinates } from "@kmw/sdk";
+import type { Coordinates } from "kmw-sdk";
 
 const berlin: Coordinates = { lat: 52.52, lon: 13.41 };
 await client.current({ lat: 52.52, lng: 13.41 }); // same request
@@ -151,7 +151,7 @@ snow height in **cm**, and global radiation in kJ/m² (24 h: J/cm²).
 Conversion helpers are included:
 
 ```ts
-import { classifyWmoCode, knotsToKmh, mpsToKmh } from "@kmw/sdk";
+import { classifyWmoCode, knotsToKmh, mpsToKmh } from "kmw-sdk";
 
 mpsToKmh(4.2, 1); // 15.1
 knotsToKmh(10, 0); // 19
@@ -179,7 +179,7 @@ Every failure throws a subclass of `KachelmannError`:
 Invalid arguments (coordinates out of range, unknown time steps) throw a `RangeError` or `TypeError` before any request.
 
 ```ts
-import { PermissionDeniedError, RateLimitError } from "@kmw/sdk";
+import { PermissionDeniedError, RateLimitError } from "kmw-sdk";
 
 try {
   await client.stations.observations("10637", "1h");
