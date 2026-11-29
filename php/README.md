@@ -139,6 +139,22 @@ $client->forecast->threeDay(Location::from($station)); // a station has lat/lon
 Location arrays are typed as `array{lat, lon?, lng?}`; wrap arrays with more keys (such as a station) in `Location::from()`
 to keep PHPStan happy. Coordinates outside −90…90 / −180…180 throw an `InvalidArgumentException` before any request.
 
+### One location, many calls
+
+`$client->location()` fixes the location once. The returned `Kmw\Sdk\LocationClient` has the same methods without the location argument (including the `...Raw` variants) and sends exactly the same requests:
+
+```php
+$berlin = $client->location(['lat' => 52.52, 'lon' => 13.41]); // validated here, once
+
+$current = $berlin->current();
+$days = $berlin->forecast->threeDay(units: 'imperial');
+$hourly = $berlin->forecast->standard('1h');
+$stations = $berlin->stations->search(radius: 10);
+$sun = $berlin->tools->astronomy();
+```
+
+`$berlin->coordinates` holds the `Location`.
+
 ## Raw responses
 
 By default, responses are normalized. The `...Raw()` methods return the decoded body exactly as the API sent it

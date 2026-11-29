@@ -8,6 +8,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `Kachelmann::location()` returns a `LocationClient` with every location-based endpoint for one fixed location, so the location is passed once. It validates the location immediately.
 - `StationsResource::MAX_RADIUS`: the station search radius limit of 25 km that the API enforces with HTTP 403. Not enforced by the SDK.
 
 ### Changed

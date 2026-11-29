@@ -119,6 +119,25 @@ final class Kachelmann
     }
 
     /**
+     * Every location-based endpoint for one fixed location, so it is passed
+     * once instead of on every call. Validates the location immediately.
+     *
+     * ```php
+     * $berlin = $client->location(['lat' => 52.52, 'lon' => 13.41]);
+     * $current = $berlin->current();
+     * $days = $berlin->forecast->threeDay();
+     * ```
+     *
+     * @param Location|array{lat: int|float, lon?: int|float, lng?: int|float} $location
+     *
+     * @throws InvalidArgumentException if the coordinates are missing or out of range
+     */
+    public function location(Location|array $location): LocationClient
+    {
+        return new LocationClient($this, Location::from($location));
+    }
+
+    /**
      * Current weather at a location, combined from nearby stations, analyses
      * and forecasts. `data` is keyed by parameter name; units are those of the
      * forecast parameters with the same name.
