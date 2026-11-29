@@ -2,6 +2,12 @@
 
 All notable changes are recorded here by [Changesets](https://github.com/changesets/changesets).
 
+## 0.2.0
+
+### Minor Changes
+
+- [`d383c0f`](https://github.com/styler2go/kmw-sdk/commit/d383c0f13a4ab5f415ba80b35c2bb4f982200d87) Thanks [@styler2go](https://github.com/styler2go)! - Add `client.location(coordinates)`: all location-based endpoints (`current`, `forecast.*`, `stations.search`, `tools.astronomy`) with the location already set, so it is passed once instead of on every call. It validates the location immediately and sends the same requests as the client's methods.
+
 ## 0.1.1
 
 ### Patch Changes
