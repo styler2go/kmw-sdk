@@ -7,15 +7,16 @@ Each SDK is written by hand for its language and covers the same features:
 - the unit of every value in the docs
 - normalized responses (collections are always lists or maps, numeric strings become numbers), or the raw response on request
 - typed errors, timeouts, optional retries and rate-limit info
-- `{ lat, lon }` or `{ lat, lng }` locations
+- `{ lat, lon }` or `{ lat, lng }` locations, or a client bound to one location (`client.location(...)`)
 - optional enterprise Basic / Bearer authentication
 - experimental modules for climate time series and community weather photos
 
 | Language | Directory | Package | Status |
 | --- | --- | --- | --- |
-| TypeScript / JavaScript | [`typescript/`](typescript) | `kmw-sdk` (npm) | in development |
-| Go | [`go/`](go) | `github.com/styler2go/kmw-sdk/go` (Go module) | in development |
-| PHP | [`php/`](php) | `kmw/sdk` (Composer) | in development |
+| TypeScript / JavaScript | [`typescript/`](typescript) | `kmw-sdk` (npm) | released |
+| Go | [`go/`](go) | `github.com/styler2go/kmw-sdk/go` (Go module) | released |
+| PHP | [`php/`](php) | `kmw/sdk` (Composer) | not yet on Packagist |
+| Python | [`python/`](python) | `kmw-sdk` (PyPI) | not yet on PyPI |
 
 > These are unofficial clients. They are not affiliated with Kachelmann GmbH or Meteologix AG.
 > Using the API requires your own subscription and API key; their
@@ -30,6 +31,7 @@ Each SDK is written by hand for its language and covers the same features:
 | `typescript/` | The TypeScript SDK |
 | `go/` | The Go SDK |
 | `php/` | The PHP SDK |
+| `python/` | The Python SDK |
 
 ## Contributing
 

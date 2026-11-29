@@ -3,7 +3,7 @@
 Thanks for helping! Issues and pull requests are welcome at
 <https://github.com/styler2go/kmw-sdk>.
 
-The repository holds one SDK per language (`typescript/`, `go/`, `php/`) plus shared files:
+The repository holds one SDK per language (`typescript/`, `go/`, `php/`, `python/`) plus shared files:
 the OpenAPI spec in `docs/api/_doc.json` and the synthetic fixtures and test cases in `conformance/`.
 A behaviour change belongs in every SDK and in `conformance/`.
 
@@ -52,6 +52,22 @@ KACHELMANN_API_KEY=your-key composer test:live  # opt-in live tests
 
 The package needs only `ext-curl` and `ext-json` at runtime. The PSR interfaces are dev dependencies; keep it that way.
 Do not commit `composer.lock`.
+
+## Python
+
+Run these in `python/` with [uv](https://docs.astral.sh/uv/) (Python 3.10+; CI checks 3.10 to 3.14):
+
+```sh
+uv sync
+uv run ruff check
+uv run ruff format --check   # uv run ruff format fixes it
+uv run mypy                  # strict, over src, tests and scripts
+uv run pytest                # unit tests and the conformance suite, no network, no API key
+KACHELMANN_LIVE_TEST=1 KACHELMANN_API_KEY=your-key uv run pytest tests/test_live.py  # opt-in live tests
+```
+
+The synchronous client uses only the standard library; `httpx` is an optional dependency for the async client
+(`kmw-sdk[async]`). Keep it that way. `src/kmw/_async_resources.py` mirrors `src/kmw/_resources.py`; change both.
 
 ## Conformance suite
 
@@ -153,5 +169,18 @@ Packagist needs `composer.json` at the repository root, so `php/` is published t
    name `kmw` is free or yours) and enable the GitHub hook, so new mirror tags appear automatically.
 
 Stay on `v0.x` while the API may change. Never commit to the mirror directly.
+
+### Python package
+
+The Python package lives in `python/` and is published to PyPI as `kmw-sdk` (import name `kmw`).
+
+1. Update `python/src/kmw/_version.py` and move the "Unreleased" entries in `python/CHANGELOG.md` under the new version.
+2. Merge to `main`, then tag that commit `python/vX.Y.Z` (the tag must match the package version) and push the tag.
+3. `.github/workflows/python-release.yml` tests and builds the sdist and wheel, then publishes them to PyPI via
+   Trusted Publishing (OIDC) with attestations. No PyPI token is stored.
+
+One-time setup: on PyPI, add a pending Trusted Publisher for the project `kmw-sdk` (owner `styler2go`, repository
+`kmw-sdk`, workflow `python-release.yml`, environment `pypi`). On GitHub, create the environment `pypi` with the
+maintainer as required reviewer, so every release waits for approval.
 
 Releases of all packages happen only after the maintainer explicitly approves them.
