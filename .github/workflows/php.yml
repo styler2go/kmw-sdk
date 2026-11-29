@@ -6,6 +6,7 @@ on:
     paths: ["php/**", "conformance/**", "docs/api/**", ".github/workflows/php.yml"]
   pull_request:
     paths: ["php/**", "conformance/**", "docs/api/**", ".github/workflows/php.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: read

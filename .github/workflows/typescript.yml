@@ -6,6 +6,7 @@ on:
     paths: ["typescript/**", "conformance/**", "docs/api/**", ".github/workflows/typescript.yml"]
   pull_request:
     paths: ["typescript/**", "conformance/**", "docs/api/**", ".github/workflows/typescript.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: read
