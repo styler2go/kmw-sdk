@@ -1,5 +1,7 @@
 # kmw/sdk
 
+**Documentation:** [styler2go.github.io/kmw-sdk](https://styler2go.github.io/kmw-sdk/) – guides with examples in every language, and the API reference.
+
 Typed, dependency-free PHP client for the
 [Kachelmannwetter / Meteologix weather API](https://api.kachelmannwetter.com/v02/_doc.json) (v02).
 

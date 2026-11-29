@@ -1,5 +1,7 @@
 # Kachelmannwetter API SDKs
 
+**Documentation:** [styler2go.github.io/kmw-sdk](https://styler2go.github.io/kmw-sdk/) – guides with examples in every language, and the API reference.
+
 Typed clients for the [Kachelmannwetter / Meteologix weather API](https://api.kachelmannwetter.com/v02/_doc.json) (v02).
 Each SDK is written by hand for its language and covers the same features:
 
@@ -34,6 +36,7 @@ All SDKs share major.minor: version X.Y has the same features in every language;
 | `go/` | The Go SDK |
 | `php/` | The PHP SDK |
 | `python/` | The Python SDK |
+| `website/` | The [documentation site](https://styler2go.github.io/kmw-sdk/): guides and the generated API references |
 
 ## Contributing
 

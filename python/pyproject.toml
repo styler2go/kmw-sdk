@@ -37,7 +37,7 @@ async = ["httpx>=0.27,<1"]
 
 [project.urls]
 Homepage = "https://github.com/styler2go/kmw-sdk/tree/main/python"
-Documentation = "https://github.com/styler2go/kmw-sdk/blob/main/python/README.md"
+Documentation = "https://styler2go.github.io/kmw-sdk/"
 Repository = "https://github.com/styler2go/kmw-sdk"
 Issues = "https://github.com/styler2go/kmw-sdk/issues"
 Changelog = "https://github.com/styler2go/kmw-sdk/blob/main/python/CHANGELOG.md"

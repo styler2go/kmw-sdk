@@ -2,6 +2,8 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/styler2go/kmw-sdk/go.svg)](https://pkg.go.dev/github.com/styler2go/kmw-sdk/go)
 
+**Documentation:** [styler2go.github.io/kmw-sdk](https://styler2go.github.io/kmw-sdk/) – guides with examples in every language, and the API reference.
+
 Typed Go client for the
 [Kachelmannwetter / Meteologix weather API](https://api.kachelmannwetter.com/v02/_doc.json) (v02).
 
