@@ -122,6 +122,31 @@ It aborts if the key appears in a response. `typescript/test/captured.test.ts` t
 Optional variables: `KACHELMANN_CAPTURE_LAT`, `KACHELMANN_CAPTURE_LON`, `KACHELMANN_CAPTURE_STATION`.
 Check the files before sharing anything from them. Climate and photo responses are never captured because they contain personal data.
 
+## Documentation site
+
+The site at <https://styler2go.github.io/kmw-sdk/> is built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
+from `website/`. The workflow `.github/workflows/pages.yml` rebuilds and deploys it on every push to `main` that touches the
+site, a README or the source of an SDK.
+
+- **Guides** (`website/docs/*.md`) are written by hand, one page per topic, with one content tab per language
+  (TypeScript, Python, Go, PHP, in this order). When you add or change a feature, update the guide page and its examples
+  in all four tabs.
+- **API references** are generated on every build and are git-ignored: TypeScript with TypeDoc and
+  typedoc-plugin-markdown (`website/typedoc.json`), Python with mkdocstrings (pages in `website/docs/api/python/`), Go with
+  gomarkdoc, PHP with the Reflection script `website/phpdoc_md.php`. Doc comments in the SDKs are therefore part of the site.
+
+Build locally (needs Python 3.10+, [uv](https://docs.astral.sh/uv/), Node.js 22+, Go and PHP 8.3+):
+
+```sh
+python3 website/build.py           # API references, mkdocs build --strict, link check -> website/site/
+python3 website/build.py --serve   # API references, then mkdocs serve (live reload) on http://127.0.0.1:8000/kmw-sdk/
+python3 website/build.py --no-api  # skip TypeDoc, gomarkdoc and PHP; needs only Python and uv
+```
+
+The tool versions are pinned: Python packages in `website/requirements.txt` (with hashes, compiled from
+`website/requirements.in` by `uv pip compile`), TypeDoc in `website/package-lock.json`, gomarkdoc in `website/build.py`.
+The build fails on any MkDocs warning, broken internal link or missing anchor.
+
 ## Versioning
 
 All SDKs share major.minor; the patch version is per SDK.
