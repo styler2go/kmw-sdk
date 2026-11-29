@@ -1,0 +1,9 @@
+nav:
+  - index.md
+  - location.md
+  - resources.md
+  - configuration.md
+  - transport.md
+  - errors.md
+  - types.md
+  - units.md
