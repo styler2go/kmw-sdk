@@ -122,6 +122,8 @@ One-time setup by the maintainer:
 2. Publish `0.1.0` once manually: `npm publish --access public --provenance=false` (provenance only works from GitHub Actions).
 3. On npmjs.com, open the package settings, find "Trusted publishing" and add GitHub Actions: repository `styler2go/kmw-sdk`, workflow `release.yml`, environment `npm`.
 4. On GitHub, create the environment `npm` and allow GitHub Actions to create pull requests (Settings → Actions → General).
+5. Protect the environment `npm`: required reviewer (the maintainer) and deployment branch `main` only. Every
+   publish then waits for an explicit approval in the Actions run.
 
 ### Go module
 
