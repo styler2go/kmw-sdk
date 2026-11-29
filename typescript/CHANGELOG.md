@@ -2,6 +2,12 @@
 
 All notable changes are recorded here by [Changesets](https://github.com/changesets/changesets).
 
+## 0.1.1
+
+### Patch Changes
+
+- [`72abb30`](https://github.com/styler2go/kmw-sdk/commit/72abb30b04ebfecd6a8dfc3adec6540590ba6664) Thanks [@styler2go](https://github.com/styler2go)! - Export `STATION_SEARCH_MAX_RADIUS_KM` (25), the station search radius above which the API answers HTTP 403. The SDK still does not enforce it. Docs: `snowAmount` covers one forecast time step, which live data confirm; the README no longer calls its unit unconfirmed (the spec gives kg/m²); `model` exists only on `forecast.threeDay()`.
+
 ## 0.1.0
 
 ### Minor Changes
