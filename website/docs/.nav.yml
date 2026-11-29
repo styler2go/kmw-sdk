@@ -1,0 +1,16 @@
+nav:
+  - Home: index.md
+  - Guide:
+      - getting-started.md
+      - locations.md
+      - forecasts.md
+      - current-and-stations.md
+      - astronomy-and-symbols.md
+      - units.md
+      - raw-responses.md
+      - errors.md
+      - timeouts-retries-rate-limit.md
+      - enterprise-auth.md
+      - experimental.md
+      - versioning.md
+  - API reference: api
