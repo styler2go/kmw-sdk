@@ -1,0 +1,87 @@
+name: Python
+
+on:
+  push:
+    branches: [main]
+    paths: ["python/**", "conformance/**", ".github/workflows/python.yml"]
+  pull_request:
+    paths: ["python/**", "conformance/**", ".github/workflows/python.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: python
+
+jobs:
+  test:
+    name: Lint, type-check, test (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run mypy
+      # Unit and conformance tests only; live tests need a key and skip in CI.
+      - run: uv run pytest
+
+  build:
+    name: Build and check the distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.14"
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+      - run: uv build
+      - run: uv run --locked twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: python/dist/
+          if-no-files-found: error
+
+  smoke:
+    name: Wheel smoke test (Python ${{ matrix.python }}, ${{ matrix.extra || 'no extras' }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.14"]
+        extra: ["", "async"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: python-dist
+          path: python/dist/
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the wheel into a fresh environment
+        run: |
+          uv venv /tmp/smoke
+          wheel="$(ls dist/*.whl)"
+          if [ -n "${{ matrix.extra }}" ]; then wheel="${wheel}[${{ matrix.extra }}]"; fi
+          uv pip install --python /tmp/smoke/bin/python "$wheel"
+      - name: Run the smoke test
+        run: /tmp/smoke/bin/python -I scripts/smoke.py ${{ matrix.extra && '--async' || '' }}

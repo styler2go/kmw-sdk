@@ -1,0 +1,65 @@
+# Python package (python/). Publishes to PyPI when a tag python/vX.Y.Z is pushed, via Trusted Publishing (OIDC)
+# with attestations. No PyPI token needed. The tag must match the version in python/src/kmw/_version.py.
+# One-time setup: see CONTRIBUTING.md, section "Releases" ("Python package").
+name: Release (PyPI)
+
+on:
+  push:
+    tags: ["python/v*"]
+
+permissions:
+  contents: read
+
+concurrency: python-release-${{ github.ref }}
+
+jobs:
+  build:
+    # Never runs in forks.
+    if: github.repository == 'styler2go/kmw-sdk'
+    name: Test and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.14"
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(uv run --no-project python -c 'import runpy; print(runpy.run_path("src/kmw/_version.py")["__version__"])')"
+          if [ "python/v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package version ${version}"
+            exit 1
+          fi
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run mypy
+      - run: uv run pytest
+      - run: uv build
+      - run: uv run --locked twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: python/dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    # Required reviewers on this environment approve every release.
+    environment:
+      name: pypi
+      url: https://pypi.org/project/kmw-sdk/
+    permissions:
+      id-token: write # PyPI Trusted Publishing and attestations
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: python-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
