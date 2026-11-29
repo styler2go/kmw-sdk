@@ -4,9 +4,10 @@ All notable changes to the Python package `kmw-sdk` are recorded here.
 Releases are tagged `python/vX.Y.Z` in the monorepo. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.2.0 - 2026-11-29
 
-First release, planned as 0.1.0.
+First release. It starts at 0.2.0 because all SDKs in the repository share major.minor, and 0.2 is
+the feature level of the other SDKs (see "Versioning" in CONTRIBUTING.md).
 
 ### Added
 
