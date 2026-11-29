@@ -10,6 +10,7 @@ import {
   requestOptions,
   type UnitOptions,
 } from "./internal.js";
+import { createLocationClient, type LocationClient } from "./location.js";
 import { toRecordByName } from "./normalize.js";
 import type { RateLimitInfo } from "./rate-limit.js";
 import { ClimateResource } from "./resources/climate.js";
@@ -159,6 +160,18 @@ export class Kachelmann<U extends UnitSystem = "metric"> {
    */
   get rateLimit(): RateLimitInfo | undefined {
     return this.#http.rateLimit;
+  }
+
+  /**
+   * All location-based endpoints for one fixed location, so it is passed once
+   * instead of on every call. Validates the location immediately.
+   * @example
+   * const berlin = client.location({ lat: 52.52, lon: 13.41 });
+   * const { data } = await berlin.current();
+   * const days = await berlin.forecast.threeDay();
+   */
+  location(location: Coordinates): LocationClient<U> {
+    return createLocationClient(this, location);
   }
 
   /**

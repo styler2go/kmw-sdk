@@ -23,6 +23,13 @@ export {
   type RetryOptions,
 } from "./http.js";
 export type { CallOptions, NormalizedOption, RawOption, UnitOptions } from "./internal.js";
+export type {
+  LocationClient,
+  LocationCurrent,
+  LocationForecast,
+  LocationStations,
+  LocationTools,
+} from "./location.js";
 export type { RateLimitInfo } from "./rate-limit.js";
 export type {
   ClimateHeatmapOptions,

@@ -111,6 +111,22 @@ if (station) await client.forecast.threeDay(station); // station has lat/lon
 Coordinates outside −90…90 / −180…180 throw a `RangeError` before any request.
 The types `LatLon`, `LatLng` and `Coordinates` (either of the two) are exported.
 
+### One location, many calls
+
+`client.location()` fixes the location once. The returned object has the same methods as the client, without the location argument, and sends exactly the same requests:
+
+```ts
+const berlin = client.location({ lat: 52.52, lon: 13.41 });
+
+const { data } = await berlin.current();
+const days = await berlin.forecast.threeDay({ units: "imperial" });
+const hourly = await berlin.forecast.standard("1h");
+const [nearest] = await berlin.stations.search({ radius: 10 });
+const sun = await berlin.tools.astronomy();
+```
+
+The location is validated when `client.location()` is called. `berlin.coordinates` holds it as `{ lat, lon }`.
+
 ## Raw responses
 
 By default, responses are normalized. Pass `raw: true` to get the body exactly as the API sent it, typed after the OpenAPI spec:

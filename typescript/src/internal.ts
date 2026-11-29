@@ -1,6 +1,6 @@
 import { InvalidResponseError } from "./errors.js";
 import type { RequestOptions } from "./http.js";
-import type { Coordinates, UnitSystem } from "./types/common.js";
+import type { Coordinates, LatLon, UnitSystem } from "./types/common.js";
 
 /** @internal */
 export type Json = Record<string, unknown>;
@@ -35,7 +35,7 @@ export interface UnitOptions<V extends UnitSystem> extends RequestOptions {
  * Throws a `RangeError` unless `location` holds valid WGS 84 coordinates, and a
  * `TypeError` if it has both `lon` and `lng` with different values. @internal
  */
-export function coordinatesPath(location: Coordinates): string {
+export function validCoordinates(location: Coordinates): LatLon {
   const { lat, lon, lng } = (location ?? {}) as { lat?: unknown; lon?: unknown; lng?: unknown };
   if (lon !== undefined && lng !== undefined && lon !== lng) {
     throw new TypeError(`location has both lon (${String(lon)}) and lng (${String(lng)})`);
@@ -52,7 +52,13 @@ export function coordinatesPath(location: Coordinates): string {
   ) {
     throw new RangeError(`lon must be a number between -180 and 180, got ${String(longitude)}`);
   }
-  return `/${lat}/${longitude}`;
+  return { lat, lon: longitude };
+}
+
+/** Path segment `/{lat}/{lon}` of a validated location. @internal */
+export function coordinatesPath(location: Coordinates): string {
+  const { lat, lon } = validCoordinates(location);
+  return `/${lat}/${lon}`;
 }
 
 /** Encodes a path segment and rejects empty values. @internal */
