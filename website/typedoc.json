@@ -1,0 +1,37 @@
+{
+  "$schema": "https://typedoc-plugin-markdown.org/schema.json",
+  "plugin": ["typedoc-plugin-markdown"],
+  "entryPoints": ["../typescript/src/index.ts"],
+  "tsconfig": "./tsconfig.typedoc.json",
+  "out": "./docs/api/typescript",
+  "name": "TypeScript API reference",
+  "readme": "none",
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "disableGit": true,
+  "basePath": "..",
+  "gitRevision": "main",
+  "sourceLinkTemplate": "https://github.com/styler2go/kmw-sdk/blob/{gitRevision}/typescript/src/{path}#L{line}",
+  "entryFileName": "index.md",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "pageTitleTemplates": { "index": "TypeScript API reference", "member": "{name}" },
+  "useCodeBlocks": true,
+  "parametersFormat": "table",
+  "enumMembersFormat": "table",
+  "intentionallyNotExported": ["Ok"],
+  "blockTags": [
+    "@defaultValue", "@deprecated", "@example", "@jsx", "@param", "@privateRemarks", "@remarks", "@returns",
+    "@see", "@throws", "@typeParam", "@author", "@callback", "@category", "@categoryDescription", "@default",
+    "@document", "@extends", "@augments", "@yields", "@group", "@groupDescription", "@import", "@inheritDoc",
+    "@license", "@module", "@mergeModuleWith", "@prop", "@property", "@return", "@satisfies", "@since",
+    "@sortStrategy", "@template", "@this", "@type", "@typedef", "@summary", "@preventInline", "@inlineType",
+    "@preventExpand", "@expandType",
+    "@description"
+  ],
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": false
+  }
+}

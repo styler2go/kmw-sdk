@@ -1,0 +1,5 @@
+{
+  "//": "TypeDoc only. Reuses the compiler options of typescript/tsconfig.json for src/; @types/node comes from website/node_modules.",
+  "extends": "../typescript/tsconfig.json",
+  "include": ["../typescript/src"]
+}

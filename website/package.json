@@ -1,0 +1,12 @@
+{
+  "name": "kmw-sdk-website",
+  "private": true,
+  "description": "Tooling for the documentation site: generates the TypeScript API reference as Markdown. Not published.",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "6.0.3"
+  }
+}
