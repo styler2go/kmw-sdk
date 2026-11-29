@@ -18,6 +18,8 @@ Each SDK is written by hand for its language and covers the same features:
 | PHP | [`php/`](php) | `kmw/sdk` (Composer) | not yet on Packagist |
 | Python | [`python/`](python) | `kmw-sdk` (PyPI) | not yet on PyPI |
 
+All SDKs share major.minor: version X.Y has the same features in every language; only the patch version differs.
+
 > These are unofficial clients. They are not affiliated with Kachelmann GmbH or Meteologix AG.
 > Using the API requires your own subscription and API key; their
 > [terms of service](https://accounts.meteologix.com/static/api-nutzungsbedingungen) apply.

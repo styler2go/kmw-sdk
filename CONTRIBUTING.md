@@ -122,6 +122,20 @@ It aborts if the key appears in a response. `typescript/test/captured.test.ts` t
 Optional variables: `KACHELMANN_CAPTURE_LAT`, `KACHELMANN_CAPTURE_LON`, `KACHELMANN_CAPTURE_STATION`.
 Check the files before sharing anything from them. Climate and photo responses are never captured because they contain personal data.
 
+## Versioning
+
+All SDKs share major.minor; the patch version is per SDK.
+
+- **A new feature** (endpoint, option, method such as `location()`) goes into every SDK and into `conformance/`, and every
+  SDK gets the same new minor version (0.2.x → 0.3.0). Release them together.
+- **A fix for one language** raises only that SDK's patch version (TypeScript 0.2.0 → 0.2.1, the others stay). Patch
+  versions may differ between the SDKs.
+- A breaking change raises the minor version while the SDKs are on `0.x`, and the major version from `1.0` on, in every SDK.
+
+`python3 scripts/check_versions.py` compares major.minor of the TypeScript version (including pending changesets), the
+Python `_version.py` and the newest released headings in `go/CHANGELOG.md` and `php/CHANGELOG.md`. CI runs it on every
+change to these files.
+
 ## Releases
 
 ### npm (TypeScript)

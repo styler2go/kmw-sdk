@@ -1,0 +1,35 @@
+name: Versions
+
+# All SDKs share major.minor; see "Versioning" in CONTRIBUTING.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "typescript/package.json"
+      - "typescript/.changeset/**"
+      - "python/src/kmw/_version.py"
+      - "go/CHANGELOG.md"
+      - "php/CHANGELOG.md"
+      - "scripts/check_versions.py"
+      - ".github/workflows/versions.yml"
+  pull_request:
+    paths:
+      - "typescript/package.json"
+      - "typescript/.changeset/**"
+      - "python/src/kmw/_version.py"
+      - "go/CHANGELOG.md"
+      - "php/CHANGELOG.md"
+      - "scripts/check_versions.py"
+      - ".github/workflows/versions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: SDKs share major.minor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 scripts/check_versions.py

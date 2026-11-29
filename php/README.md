@@ -362,6 +362,11 @@ Live tests are opt-in and use your quota: `KACHELMANN_LIVE_TEST=1 KACHELMANN_API
 
 See [CONTRIBUTING.md](https://github.com/styler2go/kmw-sdk/blob/main/CONTRIBUTING.md). Security issues: see [SECURITY.md](https://github.com/styler2go/kmw-sdk/blob/main/SECURITY.md).
 
+## Versioning
+
+All SDKs in this repository share major.minor: version X.Y has the same features in every language.
+The patch version counts fixes for this SDK only. See [Versioning](../CONTRIBUTING.md#versioning).
+
 ## License
 
 [MIT](LICENSE)
