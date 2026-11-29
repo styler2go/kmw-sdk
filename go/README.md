@@ -156,6 +156,22 @@ if err == nil && len(stations) > 0 {
 }
 ```
 
+### One location, many calls
+
+`client.Location` fixes the location once. The returned `*kmw.LocationClient` has the same methods without the location argument (including the `...Raw` variants) and sends exactly the same requests:
+
+```go
+berlin, err := client.Location(kmw.Location{Lat: 52.52, Lon: 13.41})
+if err != nil {
+	log.Fatal(err) // out-of-range coordinates, checked here once
+}
+current, err := berlin.Current(ctx, nil)
+days, err := berlin.Forecast.ThreeDay(ctx, nil)
+hourly, err := berlin.Forecast.Standard(ctx, kmw.Forecast1h, nil)
+stations, err := berlin.Stations.Search(ctx, &kmw.StationSearchOptions{Radius: 10})
+sun, err := berlin.Tools.Astronomy(ctx)
+```
+
 ## Raw responses
 
 By default, responses are normalized. The `...Raw` variants return the body exactly as the API sent it, as `json.RawMessage`:
